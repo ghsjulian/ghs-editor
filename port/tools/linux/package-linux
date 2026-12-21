@@ -76,10 +76,10 @@ if (wrong.length) {
 	throw new Error(`not a ${platform}-${arch} binary: ${wrong.join(', ')}`);
 }
 
-// CI uses a separate Ubuntu 22.04 build for AppImage. Local package-linux still builds every format.
+// LINUX_FORMAT=deb stops after the .deb (.github/workflows/deb.yml). CI uses a separate Ubuntu 22.04 build for AppImage. Local package-linux still builds every format.
 const format = process.env.LINUX_FORMAT;
 const appImage = join(dirname(out), `GHS-Editor-${displayVersion(product)}-${platform}-${arch}.AppImage`);
-if (format !== 'linux') {
+if (format !== 'linux' && format !== 'deb') {
 	await Bun.$`port/tools/linux/appimage ${out} ${name} ${appImage} ${displayVersion(product)}`
 		.env({ ...process.env, BUNDLE_APPIMAGE: format === 'appimage' ? '1' : '0' });
 	if (format === 'appimage') process.exit(0);
@@ -91,6 +91,7 @@ await writeFeedEntries(archive, product, platform, arch);
 const size = (await Bun.$`du -sh ${out}`.text()).split('\t')[0];
 const deb = join(dirname(out), `GHS-Editor-${displayVersion(product)}-${platform}-${arch}.deb`);
 await Bun.$`port/tools/linux/deb ${out} ${deb}`;
+if (format === 'deb') process.exit(0);
 const rpm = join(dirname(out), `GHS-Editor-${displayVersion(product)}-${platform}-${arch}.rpm`);
 await Bun.$`port/tools/linux/rpm ${out} ${rpm}`;
 const pacman = join(dirname(out), `GHS-Editor-${displayVersion(product)}-${platform}-${arch}.pacman`);
