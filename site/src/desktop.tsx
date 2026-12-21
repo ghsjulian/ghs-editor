@@ -7,12 +7,12 @@ import { screenshots } from "./seo";
 
 const [screenshot, screenshotLight] = screenshots;
 
-// RSCode 1.151.0.5 release notes, opening the VS Code 1.151.0 source, median of 5 runs.
+// GHS Editor 1.151.0.5 release notes, opening the VS Code 1.151.0 source, median of 5 runs.
 const benchmark = [
   {
     name: "Ready (CPU settled)",
     rows: [
-      ["RSCode", 2.46, "2.46 s"],
+      ["GHS Editor", 2.46, "2.46 s"],
       ["VS Code", 14.4, "14.40 s"],
       ["Zed", 4.57, "4.57 s"],
     ],
@@ -20,7 +20,7 @@ const benchmark = [
   {
     name: "Peak memory",
     rows: [
-      ["RSCode", 240, "240 MiB"],
+      ["GHS Editor", 240, "240 MiB"],
       ["VS Code", 1210, "1210 MiB"],
       ["Zed", 200, "200 MiB"],
     ],
@@ -46,7 +46,7 @@ export function Desktop() {
         className="absolute inset-x-0 top-0 flex h-7 items-center justify-between bg-bar px-3 text-[13px] text-bar-fg backdrop-blur-xl backdrop-saturate-150"
       >
         <div className="flex gap-[17px]">
-          <b>RSCode</b>
+          <b>GHS Editor</b>
           {["File", "Edit", "Selection", "View", "Go", "Run", "Terminal", "Window", "Help"].map(
             (menu) => (
               <span
@@ -65,7 +65,7 @@ export function Desktop() {
         <source srcSet={screenshotLight} media="(prefers-color-scheme: light)" />
         <img
           src={screenshot}
-          alt="RSCode with the VS Code source open"
+          alt="GHS Editor with the VS Code source open"
           width="1600"
           height="1200"
           className="block w-full motion-safe:animate-window motion-reduce:animate-fade"
@@ -130,7 +130,7 @@ function Benchmark() {
                 <dd key={editor} className="flex items-center gap-2 text-xs/normal tabular-nums">
                   <span className="w-16 flex-none">{editor}</span>
                   <i
-                    className={`block h-1.5 origin-left rounded-[3px] ${editor === "RSCode" ? "bg-accent" : "bg-panel-muted/45"} ${run ? "motion-safe:animate-bar" : ""}`}
+                    className={`block h-1.5 origin-left rounded-[3px] ${editor === "GHS Editor" ? "bg-accent" : "bg-panel-muted/45"} ${run ? "motion-safe:animate-bar" : ""}`}
                     style={{ width: share * 130, animationDuration: seconds }}
                   />
                   <b

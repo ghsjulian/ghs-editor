@@ -510,7 +510,7 @@ mod tests {
     fn file_search_preserves_distinct_names_after_ripgrep_lists_them() {
         use std::{fs, os::unix::fs::PermissionsExt};
 
-        let root = std::env::temp_dir().join(format!("rscode-search-unicode-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("ghs-editor-search-unicode-{}", std::process::id()));
         fs::create_dir_all(&root).unwrap();
         let composed = "caf\u{e9}.txt";
         let decomposed = "cafe\u{301}.txt";

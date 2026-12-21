@@ -58,7 +58,7 @@ Full `port/tools/ui/pixel-check` on the Studio host lane against `~/Developer/vs
 | panel | 13902 | 12665 | 19732 | 22408 |
 
 - Fixed: 1.150.0's floatingPanels.css gives the side bar part `surface.background` and only its `.content` `sideBar.background`, so the 1px transparent seam at the activity bar shows white in Light Modern; the port drew the whole card in the side bar's #F8F8F8 (3b78f1ff530, side_bar.rs `side_bar`). Before: file light 7728, main light 7630, folder light 132657 and about 2,800 more in every light window with a side bar.
-- No regression: every window is within about 400 pixels of the milestone 21 completion check; main hc is 1,550 lower. The causes recorded there (the RSCode letterpress, gpui-fast's 8-bit premultiplied fills in folded dark, the quick input's backdrop blur) are what is left.
+- No regression: every window is within about 400 pixels of the milestone 21 completion check; main hc is 1,550 lower. The causes recorded there (the GHS Editor letterpress, gpui-fast's 8-bit premultiplied fills in folded dark, the quick input's backdrop blur) are what is left.
 
 ## Completion check, milestone 21
 
@@ -103,7 +103,7 @@ Full `port/tools/ui/pixel-check` on the Studio host lane against `~/Developer/vs
 
 ## Third completion check, milestone 20
 
-Full `port/tools/ui/pixel-check` on the Studio host lane at 99caa36b7ed (rscode/main after testing results, inline and view coverage, the Windows seams and the README and benchmark) and again at 2cb63eb702e (rscode/main after pill tabs, the settings import layout and the top bar's extension icons), release build with `--features screenshot` made in a build slot before the lane, 1.147.0 reference (`~/Developer/vscode-ref`). The table is the 2cb63eb702e run.
+Full `port/tools/ui/pixel-check` on the Studio host lane at 99caa36b7ed (ghs-editor/main after testing results, inline and view coverage, the Windows seams and the README and benchmark) and again at 2cb63eb702e (ghs-editor/main after pill tabs, the settings import layout and the top bar's extension icons), release build with `--features screenshot` made in a build slot before the lane, 1.147.0 reference (`~/Developer/vscode-ref`). The table is the 2cb63eb702e run.
 
 | window | dark | light | hc | hclight |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@ Full `port/tools/ui/pixel-check` on the Studio host lane at 99caa36b7ed (rscode/
 
 ## Second completion check, milestone 20
 
-Full `port/tools/ui/pixel-check` on the Studio host lane at d9dfa874f63 (rscode/main), default 10 windows, before and after one fix.
+Full `port/tools/ui/pixel-check` on the Studio host lane at d9dfa874f63 (ghs-editor/main), default 10 windows, before and after one fix.
 
 | window | dark | light | hc | hclight |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Full `port/tools/ui/pixel-check` on the Studio host lane in port-m20-check (fc23
 | panel | 12209 | 12782 | 20041 | 22667 |
 
 - Fixed: the port's capture showed the watermark shortcuts (630d5734667) while the reference runs with `workbench.tips.enabled: false` (ref-user-data.ts); pixel-check now gives the port the same setting. Before: empty 136750/136923/124228/123617, folder 139360/139378/128874/128748, multiroot 134807/139418/128969/121774, with the port's letterpress pushed 150 px up by the shortcuts.
-- Cause, intended: the RSCode letterpress in place of upstream's (port/notes.md branding (3), 8074e207d80) is about 120000 of each empty, folder and multiroot count. Outside the letterpress box (`magick diff-<theme>.png -fill black -draw 'rectangle 790 450 1350 1000'`, 1040 460 1600 1030 with a side bar): empty 4199/4203/1227/1198, folder 4289/4236/1141/1018, multiroot 4399/4276/1236/1059.
+- Cause, intended: the GHS Editor letterpress in place of upstream's (port/notes.md branding (3), 8074e207d80) is about 120000 of each empty, folder and multiroot count. Outside the letterpress box (`magick diff-<theme>.png -fill black -draw 'rectangle 790 450 1350 1000'`, 1040 460 1600 1030 with a side bar): empty 4199/4203/1227/1198, folder 4289/4236/1141/1018, multiroot 4399/4276/1236/1059.
 - Cause, intended: the reference's remote indicator at the left of the status bar (workbench/contrib/remote removed by decision, ledger workbench/parts/statusbar); in the empty window it is most of what is left outside the letterpress in hc and hclight.
 - folded dark: 8092 from `WINDOWS=folded THEMES=dark port/tools/ui/pixel-check` after the bracket pair and minimap z-order fixes (port/results/workbench/windows.md, Folded dark back under 9729); it was 9729 in this run.
 - Every other window is at or below its last recorded count (merge of milestone 8, find widget, quick input, split and panel baselines above).

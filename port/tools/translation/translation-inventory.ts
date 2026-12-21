@@ -512,7 +512,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 				|| /^#[\da-fA-F]{3,8}$|^(?:MainThread|ExtHost)[A-Z]/.test(english)
 				|| /^[a-zA-Z_]\w*(?:\.\w+)+$/.test(english) || /^vs\/.*#/.test(english)) {
 				add(location, surface, english, undefined, false, dynamic, 'identifier, match pattern or diagnostic', 'false positive');
-			} else if (/^(?:(?:Ctrl|Alt|Cmd|Shift|Meta)\+)+\S+$|^(?:VS Code|RSCode|GitHub|Open VSX|https?:\/\/\S+)$/.test(english)) {
+			} else if (/^(?:(?:Ctrl|Alt|Cmd|Shift|Meta)\+)+\S+$|^(?:VS Code|GHS Editor|GitHub|Open VSX|https?:\/\/\S+)$/.test(english)) {
 				add(location, surface, english, undefined, false, dynamic, 'shortcut, product name or URL', 'invariant');
 			} else if (index.has(english) || /[a-zA-Z]/.test(english)) {
 				const message = dynamic ? template(english) : english;

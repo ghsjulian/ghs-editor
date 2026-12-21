@@ -292,7 +292,7 @@ mod tests {
         let theme = crate::theme::load_theme(&[themes], "Dark Modern").unwrap();
         let (sender, receiver) = std::sync::mpsc::channel();
         // A writable User folder: `debug.onTaskErrors` must reach the settings, or the start prompts.
-        let user = std::env::temp_dir().join(format!("rscode-{}-{}/User", crate::test_name(), std::process::id()));
+        let user = std::env::temp_dir().join(format!("ghs-editor-{}-{}/User", crate::test_name(), std::process::id()));
         let settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user, None)));
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), None, crate::languages::Languages::new(&[]), settings, crate::host_sync::HostSync::new(sender), cx));
         workbench.update_in(cx, |workbench, window, cx| {
@@ -349,7 +349,7 @@ mod tests {
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let themes = exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
         let theme = crate::theme::load_theme(&[themes], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-{}-{}", crate::test_name(), std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-{}-{}", crate::test_name(), std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let folder = dir.join("project");
         std::fs::create_dir_all(folder.join(".vscode")).unwrap();

@@ -156,7 +156,7 @@ fn dropping_either_end_releases_a_paused_reader_and_reuse_rejects_stale_events()
 fn a_paused_flood_does_not_block_paste_keys_or_parser_replies() {
     // A synchronous master write on macOS can stay blocked even after the child exits.
     // Run the pump in its own process so the deadline can always release both PTY ends.
-    const WORKER: &str = "RSCODE_TEST_PTY_PUMP";
+    const WORKER: &str = "GHS_EDITOR_TEST_PTY_PUMP";
     if std::env::var_os(WORKER).is_none() {
         let mut pump = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "terminal::tests::a_paused_flood_does_not_block_paste_keys_or_parser_replies", "--nocapture"])

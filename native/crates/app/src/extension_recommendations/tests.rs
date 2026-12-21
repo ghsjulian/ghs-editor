@@ -1,7 +1,7 @@
 use super::*;
 
 fn temp_folder(name: &str) -> std::path::PathBuf {
-    let folder = std::env::temp_dir().join(format!("rscode-recommendations-{name}-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("ghs-editor-recommendations-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&folder);
     std::fs::create_dir_all(&folder).unwrap();
     folder
@@ -13,13 +13,13 @@ fn write(folder: &Path, dir: &str, text: &str) {
 }
 
 #[test]
-fn rscode_wins_per_key_over_vscode() {
+fn ghs_editor_wins_per_key_over_vscode() {
     let folder = temp_folder("per-key");
     write(&folder, ".vscode", r#"{ // comment
         "recommendations": ["a.vscode"], "unwantedRecommendations": ["b.vscode"], }"#);
-    write(&folder, ".rscode", r#"{ "recommendations": ["a.rscode"] }"#);
+    write(&folder, ".ghs-editor", r#"{ "recommendations": ["a.ghs-editor"] }"#);
     let config = read_folder_config(&folder);
-    assert_eq!(config.recommendations, Some(vec!["a.rscode".into()]));
+    assert_eq!(config.recommendations, Some(vec!["a.ghs-editor".into()]));
     assert_eq!(config.unwanted_recommendations, Some(vec!["b.vscode".into()]), "a key only .vscode has stays");
     std::fs::remove_dir_all(&folder).unwrap();
 }

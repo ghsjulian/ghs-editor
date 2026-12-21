@@ -6,24 +6,24 @@
     "role": "owner",
     "name": "Artur Rok",
     "email": "rokartur@icloud.com",
-    "description": "Independent developer who builds and maintains RSCode, a Rust port of Visual Studio Code.",
+    "description": "Independent developer who builds and maintains GHS Editor, a Rust port of Visual Studio Code.",
     "webpageUrl": {
       "url": "https://github.com/rokartur",
-      "wellKnown": "https://github.com/rokartur/rscode/blob/main/.well-known/funding-manifest-urls"
+      "wellKnown": "https://github.com/ghsjulian/ghs-editor/blob/main/.well-known/funding-manifest-urls"
     }
   },
   "projects": [
     {
-      "guid": "rscode",
-      "name": "RSCode",
+      "guid": "ghs-editor",
+      "name": "GHS Editor",
       "description": "Visual Studio Code, rebuilt in Rust on GPUI. Use your VS Code settings, shortcuts and extensions on macOS, Linux and Windows, with lower startup time and memory use.",
       "webpageUrl": {
-        "url": "https://rscode.app",
-        "wellKnown": "https://rscode.app/.well-known/funding-manifest-urls"
+        "url": "https://github.com/ghsjulian/ghs-editor",
+        "wellKnown": "https://github.com/ghsjulian/ghs-editor"
       },
       "repositoryUrl": {
-        "url": "https://github.com/rokartur/rscode",
-        "wellKnown": "https://github.com/rokartur/rscode/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/ghsjulian/ghs-editor",
+        "wellKnown": "https://github.com/ghsjulian/ghs-editor/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:Apache-2.0"],
       "tags": ["code-editor", "developer-tools", "ide", "rust", "vscode", "desktop"]
@@ -43,7 +43,7 @@
         "guid": "supporter",
         "status": "active",
         "name": "Supporter",
-        "description": "Any amount toward RSCode development, signing certificates and build machines.",
+        "description": "Any amount toward GHS Editor development, signing certificates and build machines.",
         "amount": 0,
         "currency": "USD",
         "frequency": "monthly",

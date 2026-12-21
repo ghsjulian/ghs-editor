@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "/",
-      "RSCode: Visual Studio Code, Rebuilt in Rust",
-      "Download RSCode, a native Rust and GPUI code editor for macOS, Linux and Windows. Keep your VS Code settings, keyboard shortcuts and extensions.",
+      "GHS Editor: Visual Studio Code, Rebuilt in Rust",
+      "Download GHS Editor, a native Rust and GPUI code editor for macOS, Linux and Windows. Keep your VS Code settings, keyboard shortcuts and extensions.",
     ),
   component: Page,
 });
@@ -159,7 +159,7 @@ function Page() {
 
         <section className="mt-[38px] ml-(--indent) max-w-[620px] space-y-[19px] tracking-[-0.012em]">
           <p>
-            RSCode is VS Code 1.151.0 as a native app in Rust on GPUI. The workbench, editor and
+            GHS Editor is VS Code 1.151.0 as a native app in Rust on GPUI. The workbench, editor and
             services are Rust; extensions run unchanged in VS Code's own extension host, on Bun.
           </p>
           <p>
@@ -176,7 +176,7 @@ function Page() {
           id="sponsor"
           className="mt-[38px] ml-(--indent) max-w-[620px] space-y-2 tracking-[-0.012em]"
         >
-          <h2 className="font-medium">Sponsor RSCode</h2>
+          <h2 className="font-medium">Sponsor GHS Editor</h2>
           <p>
             Help keep extensions working and releases fast on macOS, Linux and Windows.{" "}
             <a href="https://github.com/sponsors/rokartur" className="underline underline-offset-3">

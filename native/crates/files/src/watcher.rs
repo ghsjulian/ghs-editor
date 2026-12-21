@@ -1203,7 +1203,7 @@ mod tests {
     /// A file read in a watched folder raises nothing in notify's backend; a write still does.
     #[test]
     fn the_backend_hears_writes_not_reads() {
-        let dir = std::env::temp_dir().join(format!("rscode-watch-reads-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-watch-reads-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("read.txt");
         std::fs::write(&file, "content").unwrap();
@@ -1237,7 +1237,7 @@ mod tests {
     #[test]
     fn a_path_too_long_for_fsevents_fails_the_watch() {
         let component = "한".repeat(80);
-        let root = std::env::temp_dir().join(format!("rscode-watch-nfd-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("ghs-editor-watch-nfd-{}", std::process::id()));
         let dir = root.join(&component).join(&component).join(&component);
         std::fs::create_dir_all(&dir).unwrap();
         let (sender, _receiver) = channel::<notify::Result<notify::Event>>();
@@ -1792,7 +1792,7 @@ mod tests {
     /// Set by the test that runs the ignored one in a user namespace it made: run directly, also in a rootless
     /// container, it would lower that namespace's `/proc/sys/user/max_inotify_watches`.
     #[cfg(target_os = "linux")]
-    const UNSHARED: &str = "RSCODE_TEST_IN_NEW_USER_NAMESPACE";
+    const UNSHARED: &str = "GHS_EDITOR_TEST_IN_NEW_USER_NAMESPACE";
 
     /// Cases from src/vs/platform/files/test/common/watcher.test.ts `EventCoalescer`.
     #[test]

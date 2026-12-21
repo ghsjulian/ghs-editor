@@ -67,15 +67,15 @@ fn an_ad_hoc_signed_app_verifies_no_update() {
 }
 
 #[test]
-fn a_vsrustium_install_accepts_only_its_rscode_successor_from_the_same_team() {
+fn a_vsrustium_install_accepts_only_its_ghs_editor_successor_from_the_same_team() {
     let requirement = r#"identifier "com.rokartur.vsrustium" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#;
-    let renamed = accepted_identity("com.rokartur.vsrustium", requirement, "com.rokartur.rscode");
-    assert_eq!(renamed, ("com.rokartur.rscode".to_owned(), r#"identifier "com.rokartur.rscode" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#.to_owned()));
+    let renamed = accepted_identity("com.rokartur.vsrustium", requirement, "com.ghsjulian.ghs-editor");
+    assert_eq!(renamed, ("com.ghsjulian.ghs-editor".to_owned(), r#"identifier "com.ghsjulian.ghs-editor" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#.to_owned()));
     let same = ("com.rokartur.vsrustium".to_owned(), requirement.to_owned());
     assert_eq!(accepted_identity("com.rokartur.vsrustium", requirement, "com.rokartur.vsrustium"), same);
     assert_eq!(accepted_identity("com.rokartur.vsrustium", requirement, "com.example.other"), same);
-    let rscode = r#"identifier "com.rokartur.rscode" and anchor apple generic"#;
-    assert_eq!(accepted_identity("com.rokartur.rscode", rscode, "com.rokartur.vsrustium"), ("com.rokartur.rscode".to_owned(), rscode.to_owned()));
+    let ghs_editor = r#"identifier "com.ghsjulian.ghs-editor" and anchor apple generic"#;
+    assert_eq!(accepted_identity("com.ghsjulian.ghs-editor", ghs_editor, "com.rokartur.vsrustium"), ("com.ghsjulian.ghs-editor".to_owned(), ghs_editor.to_owned()));
 }
 
 #[cfg(target_os = "macos")]
@@ -152,7 +152,7 @@ fn a_failed_move_in_puts_the_installed_app_back() {
 #[ignore = "needs the packages of port/tools/release/update-check"]
 fn the_packaged_builds_verify_as_the_update_check_expects() {
     let packages = PathBuf::from(std::env::var("UPDATE_CHECK_PACKAGES").expect("UPDATE_CHECK_PACKAGES"));
-    let installed_n = packages.join("N/RSCode.app");
+    let installed_n = packages.join("N/GHS-Editor.app");
     let dir = scratch("packages");
     // package-app names the zip by version and platform: the one zip in the package's folder.
     let zip = |name: &str| std::fs::read_dir(packages.join(name)).unwrap().map(|entry| entry.unwrap().path()).find(|path| path.extension().is_some_and(|ext| ext == "zip")).unwrap();
@@ -171,7 +171,7 @@ fn the_packaged_builds_verify_as_the_update_check_expects() {
 
     // The helper on an installed N whose update cannot move in: N is put back, still valid.
     std::fs::create_dir_all(dir.join("Applications")).unwrap();
-    let installed = dir.join("Applications/RSCode.app");
+    let installed = dir.join("Applications/GHS-Editor.app");
     assert!(Command::new("ditto").arg(&installed_n).arg(&installed).status().unwrap().success());
     let mut exited = Command::new("true").spawn().unwrap();
     exited.wait().unwrap();
@@ -191,5 +191,5 @@ fn the_packaged_builds_verify_as_the_update_check_expects() {
     apply_update(&args).unwrap();
     verify_signature(&installed, &installed_n).unwrap();
     assert_eq!(version(&installed), "1.148.0");
-    assert!(!dir.join("Applications/.RSCode.app.old").exists());
+    assert!(!dir.join("Applications/.GHS-Editor.app.old").exists());
 }

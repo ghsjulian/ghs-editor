@@ -436,16 +436,16 @@ mod tests {
     fn only_the_launcher_scripts_start_the_cli() {
         let is_cli = |run_as_node: bool, args: &[&str]| super::is_cli_start(run_as_node, &args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>());
         // code.sh on Linux and macOS, and the Git Bash one on Windows, which passes `cygpath -m`'s `/`.
-        assert!(is_cli(true, &["rscode", "/usr/share/rscode/bin/../resources/app/out/cli.js", "folder"]));
-        assert!(is_cli(true, &["rscode", "/Applications/RSCode.app/Contents/Resources/app/out/cli.js"]));
-        assert!(is_cli(true, &["rscode.exe", "C:/RSCode/resources/app/out/cli.js", "--version"]));
+        assert!(is_cli(true, &["ghs-editor", "/usr/share/ghs-editor/bin/../resources/app/out/cli.js", "folder"]));
+        assert!(is_cli(true, &["ghs-editor", "/Applications/GHS-Editor.app/Contents/Resources/app/out/cli.js"]));
+        assert!(is_cli(true, &["ghs-editor.exe", "C:/GHS Editor/resources/app/out/cli.js", "--version"]));
         #[cfg(windows)]
-        assert!(is_cli(true, &["rscode.exe", r"C:\RSCode\bin\..\resources\app\out\cli.js", "folder"]));
+        assert!(is_cli(true, &["ghs-editor.exe", r"C:\GHS Editor\bin\..\resources\app\out\cli.js", "folder"]));
         // An inherited variable: the folder is the app's to open.
-        assert!(!is_cli(true, &["rscode", "/home/me/project"]));
-        assert!(!is_cli(true, &["rscode", "--new-window", "/home/me/project"]));
-        assert!(!is_cli(true, &["rscode"]));
-        assert!(!is_cli(false, &["rscode", "/usr/share/rscode/resources/app/out/cli.js"]));
+        assert!(!is_cli(true, &["ghs-editor", "/home/me/project"]));
+        assert!(!is_cli(true, &["ghs-editor", "--new-window", "/home/me/project"]));
+        assert!(!is_cli(true, &["ghs-editor"]));
+        assert!(!is_cli(false, &["ghs-editor", "/usr/share/ghs-editor/resources/app/out/cli.js"]));
     }
 
     #[test]
@@ -475,7 +475,7 @@ mod tests {
 
     #[test]
     fn piped_input_is_written_as_text_of_the_terminal_encoding() {
-        let path = std::env::temp_dir().join(format!("rscode-cli-stdin-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("ghs-editor-cli-stdin-{}", std::process::id()));
         let file = std::fs::File::create(&path).unwrap();
         super::copy_stdin(&[b'G', 0xFC, b'n'][..], file, "iso88591");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), "Gün");
@@ -484,7 +484,7 @@ mod tests {
 
     #[test]
     fn uninstall_extension_runs_in_the_cli_without_the_app() {
-        let root = std::env::temp_dir().join(format!("rscode-cli-uninstall-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("ghs-editor-cli-uninstall-{}", std::process::id()));
         let extensions = root.join("extensions");
         std::fs::create_dir_all(extensions.join("port.sample-1.0.0")).unwrap();
         let manifest = serde_json::json!({ "name": "sample", "publisher": "port", "version": "1.0.0", "engines": { "vscode": "^1.80.0" } });
@@ -492,7 +492,7 @@ mod tests {
         let entries = serde_json::json!([{ "identifier": { "id": "port.sample" }, "version": "1.0.0", "relativeLocation": "port.sample-1.0.0" }]);
         std::fs::write(extensions.join("extensions.json"), entries.to_string()).unwrap();
 
-        let args = ["rscode", "cli.js", "--user-data-dir", root.to_str().unwrap(), "--uninstall-extension", "port.sample"].map(String::from).to_vec();
+        let args = ["ghs-editor", "cli.js", "--user-data-dir", root.to_str().unwrap(), "--uninstall-extension", "port.sample"].map(String::from).to_vec();
         assert_eq!(super::main(args, &root, Path::new(env!("VSCODE_SRC"))), 0);
 
         let profile = std::fs::read_to_string(extensions.join("extensions.json")).unwrap();

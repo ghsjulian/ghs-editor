@@ -323,7 +323,7 @@ mod tests {
     fn a_url_the_system_hands_the_app_opens_in_the_last_active_window(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-open-url-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-open-url-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let file = dir.join("notes.txt");
@@ -343,7 +343,7 @@ mod tests {
     fn a_workspace_file_from_finder_opens_a_window_of_its_folders(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-open-file-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-open-file-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for folder in ["User", "one", "two", "three"] {
             std::fs::create_dir_all(dir.join(folder)).unwrap();
@@ -368,7 +368,7 @@ mod tests {
     fn a_file_from_finder_opens_in_a_new_window_with_open_files_in_new_window_default(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-finder-file-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-finder-file-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let file = dir.join("notes.txt");
@@ -418,7 +418,7 @@ mod tests {
     fn a_file_url_for_a_new_window_opens_the_file_there(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-url-new-window-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-url-new-window-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let file = dir.join("notes.txt");
@@ -441,7 +441,7 @@ mod tests {
     fn a_webview_app_link_goes_to_the_url_service(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-webview-url-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-webview-url-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let file = dir.join("notes.txt");
@@ -461,7 +461,7 @@ mod tests {
     fn a_webview_link_reaches_the_handler_the_extension_registered(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-webview-handler-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-webview-handler-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("User")).unwrap();
         let settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), dir.join("User"), None)));

@@ -2254,7 +2254,7 @@ mod tests {
         let theme = crate::theme::load_theme(&[themes], "Dark Modern").unwrap();
         let (sender, host) = std::sync::mpsc::channel();
         // A native message box does not enter the workbench dialog queue.
-        let dir = std::env::temp_dir().join(format!("rscode-{}-{}", crate::test_name(), std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-{}-{}", crate::test_name(), std::process::id()));
         let settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), dir.join("User"), None)));
         settings.lock().unwrap().update_value("window.dialogStyle", Some(&json!("custom")), config::service::Target::User, None, &[]).unwrap();
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), None, crate::languages::Languages::new(&[]), settings, crate::host_sync::HostSync::new(sender), cx));

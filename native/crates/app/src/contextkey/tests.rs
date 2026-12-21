@@ -525,7 +525,7 @@ fn js_regex_anchors_and_flags_follow_javascript() {
     assert!(JsRegex::new("ab", "gg").is_none());
 }
 
-/// RSCode: the workbench's context shares the settings' `config.*` keys instead of copying them; it reads as the map
+/// GHS Editor: the workbench's context shares the settings' `config.*` keys instead of copying them; it reads as the map
 /// it replaces, the settings' keys copied first and the workbench's written over them.
 #[test]
 fn key_context_reads_as_the_settings_keys_with_the_workbench_keys_over_them() {

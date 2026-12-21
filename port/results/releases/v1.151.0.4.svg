@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="796" height="373" viewBox="0 0 796 373" role="img" aria-labelledby="title description">
-<title id="title">RSCode 1.151.0.4 compared with VS Code and Zed</title>
+<title id="title">GHS Editor 1.151.0.4 compared with VS Code and Zed</title>
 <desc id="description">First window (s) in that order: 0.65, 0.87, 0.61. Ready (s) in that order: 1.79, 11.99, 2.36. Peak footprint (MiB) in that order: 264, 1221, 191. Idle CPU (% of a core) in that order: 0.7, 0.9, 0.6</desc>
 <style>
 :root{--fg:#1f2328;--card:#f6f8fa;--track:#dfe5ec}
@@ -7,13 +7,13 @@
 text{fill:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
 .heading{font-size:18px;font-weight:600}
 </style>
-<text x="14" y="31" class="heading">RSCode 1.151.0.4</text>
+<text x="14" y="31" class="heading">GHS Editor 1.151.0.4</text>
 <text x="782" y="31" text-anchor="end">Median · Lower is better</text>
 <g transform="translate(12 51)">
 <rect width="380" height="149" rx="12" fill="var(--card)"/>
 <text x="16" y="29" class="heading">First window</text>
 <g transform="translate(16 59)">
-<text>RSCode</text>
+<text>GHS Editor</text>
 <rect x="76" y="-10" width="172" height="10" rx="5" fill="var(--track)"/>
 <rect x="76" y="-10" width="128.51" height="10" rx="5" fill="#f3632f"/>
 <text x="348" text-anchor="end" font-weight="600">0.65 s</text>
@@ -35,7 +35,7 @@ text{fill:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans
 <rect width="380" height="149" rx="12" fill="var(--card)"/>
 <text x="16" y="29" class="heading">Ready (CPU settled)</text>
 <g transform="translate(16 59)">
-<text>RSCode</text>
+<text>GHS Editor</text>
 <rect x="76" y="-10" width="172" height="10" rx="5" fill="var(--track)"/>
 <rect x="76" y="-10" width="25.68" height="10" rx="5" fill="#f3632f"/>
 <text x="348" text-anchor="end" font-weight="600">1.79 s</text>
@@ -57,7 +57,7 @@ text{fill:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans
 <rect width="380" height="149" rx="12" fill="var(--card)"/>
 <text x="16" y="29" class="heading">Peak memory</text>
 <g transform="translate(16 59)">
-<text>RSCode</text>
+<text>GHS Editor</text>
 <rect x="76" y="-10" width="172" height="10" rx="5" fill="var(--track)"/>
 <rect x="76" y="-10" width="37.19" height="10" rx="5" fill="#f3632f"/>
 <text x="348" text-anchor="end" font-weight="600">264 MiB</text>
@@ -79,7 +79,7 @@ text{fill:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans
 <rect width="380" height="149" rx="12" fill="var(--card)"/>
 <text x="16" y="29" class="heading">Idle CPU</text>
 <g transform="translate(16 59)">
-<text>RSCode</text>
+<text>GHS Editor</text>
 <rect x="76" y="-10" width="172" height="10" rx="5" fill="var(--track)"/>
 <rect x="76" y="-10" width="133.78" height="10" rx="5" fill="#f3632f"/>
 <text x="348" text-anchor="end" font-weight="600">0.7%</text>

@@ -17,7 +17,7 @@ const rules: Record<string, Rule[]> = {
 	'power/windows.rs': [
 		[/^workstation_locked$/, /^default$/, 'Win32 desktop name'],
 		[/^thermal_state$/, /^unknown$/, 'power monitor thermal state'],
-		[/^observe$/, /^RSCodePowerMonitorHostWindow$/, 'Win32 window class'],
+		[/^observe$/, /^GHSEditorPowerMonitorHostWindow$/, 'Win32 window class'],
 		[/^window_proc$/, /^\$onDid(ChangeOnBatteryPower|Suspend|Resume|LockScreen|UnlockScreen)$/, 'power monitor RPC method'],
 	],
 	'keyboard_layout/windows.rs': [[/^read_layout_info$/, /^(System\\CurrentControlSet\\Control\\Keyboard Layouts\\\{name\}|Layout (Id|Text))$/, 'Windows keyboard layout registry key']],

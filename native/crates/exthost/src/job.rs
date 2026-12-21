@@ -54,7 +54,7 @@ mod tests {
 
     #[test]
     fn a_leaf_has_no_console() {
-        const PROBE: &str = "RSCODE_TEST_DETACHED_LEAF";
+        const PROBE: &str = "GHS_EDITOR_TEST_DETACHED_LEAF";
         if std::env::var_os(PROBE).is_some() {
             // SAFETY: this reads the calling process's console code page and takes no pointers.
             let code_page = unsafe { GetConsoleCP() };

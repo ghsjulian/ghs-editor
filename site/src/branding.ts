@@ -1,4 +1,4 @@
-export const archive = "RSCode-branding.zip";
+export const archive = "GHS-Editor-branding.zip";
 
 // The page and the static build use the same list. Paths are relative to port/.
 export const collections = [
@@ -13,7 +13,7 @@ export const collections = [
           ["AppIcon.ico", "Windows"],
         ],
       },
-      { name: "4K Wallpaper", files: [["assets/rscode-wallpaper.png", "3840 × 2160"]] },
+      { name: "4K Wallpaper", files: [["assets/ghs-editor-wallpaper.png", "3840 × 2160"]] },
     ],
   },
   {

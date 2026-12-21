@@ -1,11 +1,11 @@
 #!/usr/bin/env bun
-// Prints every place the ledger and the GitHub issues of rokartur/rscode disagree, and exits 1 if any. A row names an issue
+// Prints every place the ledger and the GitHub issues of ghsjulian/ghs-editor disagree, and exits 1 if any. A row names an issue
 // as `rscode#N` in any cell. Open issues still labeled needs-triage are only counted. Needs gh: bun port/tools/ledger/ledger-issues.ts
 import { readLedger } from './ledger.ts';
 
 const closedStatuses = ['done', 'decided', 'verified', 'removed', 'n/a'];
 
-const gh = Bun.spawnSync(['gh', 'issue', 'list', '-R', 'rokartur/rscode', '--state', 'all', '--limit', '10000', '--json', 'number,title,state,labels']);
+const gh = Bun.spawnSync(['gh', 'issue', 'list', '-R', 'ghsjulian/ghs-editor', '--state', 'all', '--limit', '10000', '--json', 'number,title,state,labels']);
 if (gh.exitCode !== 0) {
 	throw new Error(`gh issue list failed: ${gh.stderr.toString()}`);
 }

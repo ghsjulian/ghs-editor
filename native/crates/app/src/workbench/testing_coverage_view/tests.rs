@@ -165,7 +165,7 @@ fn the_gutter_marks_covered_and_missed_lines(cx: &mut TestAppContext) {
 #[gpui::test]
 fn the_minimap_marks_covered_and_missed_lines_until_the_setting_turns_off(cx: &mut TestAppContext) {
     let (workbench, cx, _host) = workbench_with_tests("coverage-minimap", TESTS, cx);
-    let user = std::env::temp_dir().join(format!("rscode-coverage-minimap-user-{}", std::process::id()));
+    let user = std::env::temp_dir().join(format!("ghs-editor-coverage-minimap-user-{}", std::process::id()));
     let (lines, off, colors) = workbench.update_in(cx, |workbench, window, cx| {
         workbench.settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user.clone(), None)));
         add_result(workbench);
@@ -313,7 +313,7 @@ fn an_expanded_file_lists_its_declarations(cx: &mut TestAppContext) {
 #[gpui::test]
 fn a_file_with_coverage_in_another_group_gets_its_inline_ranges_and_toolbar(cx: &mut TestAppContext) {
     let (workbench, cx, _host) = workbench_with_tests("coverage-other-group", TESTS, cx);
-    let user = std::env::temp_dir().join(format!("rscode-coverage-other-group-user-{}", std::process::id()));
+    let user = std::env::temp_dir().join(format!("ghs-editor-coverage-other-group-user-{}", std::process::id()));
     let path = workbench.update_in(cx, |workbench, window, cx| {
         workbench.settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user.clone(), None)));
         open_inline_details(workbench, window, cx);

@@ -10,8 +10,8 @@ export const Route = createFileRoute("/branding")({
   head: () =>
     pageHead(
       "/branding/",
-      "RSCode Branding Assets, Icons and Screenshots",
-      "Download the RSCode app icon, 4K wallpaper, screenshots, banners, installer artwork and project charts individually or in one ZIP file.",
+      "GHS Editor Branding Assets, Icons and Screenshots",
+      "Download the GHS Editor app icon, 4K wallpaper, screenshots, banners, installer artwork and project charts individually or in one ZIP file.",
     ),
   component: Branding,
 });
@@ -21,7 +21,7 @@ function Branding() {
     <div className="mx-auto max-w-[1148px] px-5 pt-8 pb-20 [--indent:0px] sm:px-6 sm:pt-10 sm:pb-28 sm:[--indent:42px]">
       <header className="mx-(--indent)">
         <a href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:underline">
-          <img src={mark} width="28" height="28" alt="" /> RSCode
+          <img src={mark} width="28" height="28" alt="" /> GHS Editor
         </a>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-5">
           <h1 className="text-[32px]/tight font-medium tracking-tight">Branding</h1>

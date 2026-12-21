@@ -103,7 +103,7 @@ mod tests {
     #[test]
     fn interactive_console_gets_fresh_stdio() {
         const TEST: &str = "workbench::external_terminal::windows::tests::interactive_console_gets_fresh_stdio";
-        const PROBE: &str = "RSCODE_TEST_TERMINAL_STDIO";
+        const PROBE: &str = "GHS_EDITOR_TEST_TERMINAL_STDIO";
         let exe = std::env::current_exe().unwrap();
         if std::env::var_os(PROBE).is_none() {
             // Reproduce cli.rs spawn_app, including all three redirected handles.

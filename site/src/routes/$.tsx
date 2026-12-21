@@ -10,8 +10,8 @@ export const Route = createFileRoute("/$")({
   head: () =>
     pageHead(
       "/404",
-      "Page Not Found · RSCode",
-      "This page could not be found. Visit the RSCode home page or download branding assets.",
+      "Page Not Found · GHS Editor",
+      "This page could not be found. Visit the GHS Editor home page or download branding assets.",
     ),
   component: Missing,
 });
@@ -59,7 +59,7 @@ function Missing() {
   return (
     <main className="missing" data-orbit={orbit}>
       <a href="/" className="inline-flex items-center gap-2 text-sm font-medium hover:underline">
-        <img src={mark} width="28" height="28" alt="" /> RSCode
+        <img src={mark} width="28" height="28" alt="" /> GHS Editor
       </a>
       <div className="my-auto flex flex-col items-center py-10">
         <div className="missing-code">
@@ -86,7 +86,7 @@ function Missing() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 text-[15px] font-medium">
           <a className="rounded-xl bg-primary px-5 py-3 text-on-primary hover:opacity-90" href="/">
-            Back to RSCode
+            Back to GHS Editor
           </a>
           <a
             className="rounded-xl px-5 py-3 ring-1 ring-fg/15 ring-inset hover:bg-hover"

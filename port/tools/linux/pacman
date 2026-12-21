@@ -33,7 +33,7 @@ const pacmanArch = ({ x64: 'x86_64', arm64: 'aarch64' } as Record<string, string
 const buildDate = Math.floor(Date.now() / 1000);
 // Arch vercmp: trailing alpha (`1.150.0.2insider`) sorts before `1.150.0.2`, and `-` is reserved for pkgver-pkgrel.
 const version = `${displayVersion(product).replace('-', '')}-${buildDate}`;
-// Runtime libraries linked by rscode and its bundled native modules, plus unlinked runtime commands (ca-certificates,
+// Runtime libraries linked by ghs-editor and its bundled native modules, plus unlinked runtime commands (ca-certificates,
 // curl for exthost/src/request/linux.rs, xdg-utils for opening links and files) and Vulkan loader for GPUI.
 const depends = [
 	'alsa-lib',
@@ -80,9 +80,9 @@ try {
 		`pkgbase = ${name}`,
 		`pkgver = ${version}`,
 		'pkgdesc = Visual Studio Code, rebuilt in Rust',
-		'url = https://github.com/rokartur/rscode',
+		'url = https://github.com/ghsjulian/ghs-editor',
 		`builddate = ${buildDate}`,
-		'packager = RSCode <rokartur@users.noreply.github.com>',
+		'packager = GHS Editor <rokartur@users.noreply.github.com>',
 		`size = ${installedSize}`,
 		`arch = ${pacmanArch}`,
 		'license = Apache-2.0',

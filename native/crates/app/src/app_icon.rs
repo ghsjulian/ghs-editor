@@ -1,4 +1,4 @@
-//! `window.appIcon`, a RSCode setting: the Dock icon look, its light or dark rendering following the system
+//! `window.appIcon`, a GHS Editor setting: the Dock icon look, its light or dark rendering following the system
 //! appearance. Finder and Launchpad keep the bundle's icon; only `NSApplication.applicationIconImage` changes.
 
 #[cfg(target_os = "macos")]
@@ -15,7 +15,7 @@ pub const BARS_CREAM_LIGHT: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/Ap
 pub const BARS_CREAM_DARK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/AppIconBarsCream-Dark.png"));
 
 /// The PNG the Dock shows for the setting's `look`; `None` is the bundle's own icon (its Assets.car follows the
-/// appearance itself), which a run outside RSCode.app does not have.
+/// appearance itself), which a run outside GHS-Editor.app does not have.
 #[cfg(target_os = "macos")]
 pub fn image(look: &str, dark: bool, bundled: bool) -> Option<&'static [u8]> {
     match (look, dark) {
@@ -56,7 +56,7 @@ pub const WINDOW_ICON_SIZE: u32 = 256;
 /// the desktop file's picture, `port/AppIcon.png`, at `WINDOW_ICON_SIZE`. A window without that property has no icon
 /// of its own wherever no desktop file is found for its WM_CLASS: an unpacked archive installs none, and WSLg's
 /// compositor (weston-mirror rdprail-shell) only reads `/usr/share/applications` and friends, keyed by the desktop
-/// file name's last dot component (`rscode`), which `com.rokartur.rscode` never matches, so it shows WSL's Tux.
+/// file name's last dot component (`ghs-editor`), which `com.ghsjulian.ghs-editor` never matches, so it shows WSL's Tux.
 /// A Wayland window carries no such icon: there `window_app_id` names the desktop file WSLg finds.
 #[cfg(target_os = "linux")]
 pub fn window_icon() -> Option<std::sync::Arc<image::RgbaImage>> {
@@ -77,7 +77,7 @@ const WSLG_DIR: &str = "/mnt/wslg";
 /// The windows' app id (gpui `WindowOptions::app_id`: the X11 WM_CLASS, the Wayland `xdg_toplevel` app id): the
 /// desktop file's name, `linuxDesktopName`. On Wayland under WSLg the icon has no other way to the Windows taskbar:
 /// WSLg's weston takes no icon from a Wayland window (only XWayland's `_NET_WM_ICON`) and looks the app id up in its
-/// table of desktop files, whose key is the file name's last dot component (`rscode` for `com.rokartur.rscode.desktop`,
+/// table of desktop files, whose key is the file name's last dot component (`ghs-editor` for `com.ghsjulian.ghs-editor.desktop`,
 /// rdprail-shell `app_list_key_from_file`), compared with the whole app id. So there the app id is that last component.
 /// macOS and Windows ignore the app id.
 pub fn window_app_id() -> Option<String> {

@@ -815,7 +815,7 @@ impl HitboxId {
 
 impl HitboxId {
     /// Checks if the hitbox with this ID is currently hovered, also during keyboard input modality
-    /// (RSCode: CSS `:hover` follows only the pointer). Except when handling
+    /// (GHS Editor: CSS `:hover` follows only the pointer). Except when handling
     /// `ScrollEvent`, this is typically what you want when determining whether to handle mouse
     /// events or paint hover styles.
     ///
@@ -886,7 +886,7 @@ pub struct Hitbox {
 
 impl Hitbox {
     /// Checks if the hitbox is currently hovered. Like CSS `:hover`, keyboard input does not
-    /// suppress it (RSCode: VS Code keeps hover styles while typing). Except when handling
+    /// suppress it (GHS Editor: VS Code keeps hover styles while typing). Except when handling
     /// `ScrollEvent`, this is typically what you want when determining whether to handle mouse
     /// events or paint hover styles.
     ///
@@ -3166,7 +3166,7 @@ impl Window {
         self.focus_generation = self.focus_generation.wrapping_add(1);
         self.clear_pending_keystrokes(cx);
 
-        // RSCode: draws again what reads the focus, not the whole window.
+        // GHS Editor: draws again what reads the focus, not the whole window.
         crate::fast::focus_reads::moved(self, previous);
     }
 
@@ -3183,7 +3183,7 @@ impl Window {
         }
         let previous = self.focus.take();
         self.sync_native_view_focus();
-        // RSCode: draws again what reads the focus, not the whole window, and
+        // GHS Editor: draws again what reads the focus, not the whole window, and
         // nothing when nothing was focused.
         if previous.is_some() {
             crate::fast::focus_reads::moved(self, previous);
@@ -4489,7 +4489,7 @@ impl Window {
         self.reset_cursor_style(cx);
         self.refreshing = false;
         self.invalidator.set_phase(DrawPhase::None);
-        // RSCode: a view notified while this frame drew (a size measured in prepaint) waits in `dirty_views`, which
+        // GHS Editor: a view notified while this frame drew (a size measured in prepaint) waits in `dirty_views`, which
         // only the next frame reads; without one it stays stale until an unrelated event draws. A requested animation
         // frame draws them already, and tests, which deliver none, would otherwise draw an animation forever. A view
         // notified before it rendered in this frame left `dirty_views` as it rendered (`note_view_rendering`): a host
@@ -4501,7 +4501,7 @@ impl Window {
         // Focus listeners may move focus (e.g. a dock forwarding focus to its active
         // panel). `Window::focus` asks for no frame while a draw is in progress, so
         // schedule another frame here to render the new focus state and dispatch the
-        // resulting focus events. RSCode: what read the focus was marked changed by
+        // resulting focus events. GHS Editor: what read the focus was marked changed by
         // `Window::focus`, so the frame draws only that again.
         if self.focus != focus_before_listeners {
             self.invalidator.set_dirty(true);
@@ -6909,7 +6909,7 @@ impl Window {
             }
         };
         if self.last_input_modality != old_modality {
-            // RSCode: what reads the modality (focus-visible styles, hover
+            // GHS Editor: what reads the modality (focus-visible styles, hover
             // suppression) draws again, not the whole window.
             cx.ambient_changed::<crate::fast::dependencies::ambient::Modality>();
             self.invalidator.set_dirty(true);

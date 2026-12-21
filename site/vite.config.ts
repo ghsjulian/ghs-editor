@@ -17,11 +17,11 @@ writeFileSync(
   `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
 );
 writeFileSync(`${publicDir}/sitemap.xml`, sitemap());
-// FLOSS/Fund proves the manifest on GitHub and the one on rscode.app belong to rscode.app (funding.json, projects[].webpageUrl.wellKnown).
+// FLOSS/Fund proves the manifest on GitHub and the one on ghs-editor.app belong to ghs-editor.app (funding.json, projects[].webpageUrl.wellKnown).
 mkdirSync(`${publicDir}/.well-known`, { recursive: true });
 writeFileSync(
   `${publicDir}/.well-known/funding-manifest-urls`,
-  "https://rscode.app/funding.json\nhttps://github.com/rokartur/rscode/blob/main/funding.json\n",
+  "https://github.com/ghsjulian/ghs-editor",
 );
 export default defineConfig({
   publicDir,

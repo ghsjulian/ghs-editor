@@ -20,7 +20,7 @@ function build(product: Record<string, unknown> | null = stable, umask?: string)
 	const dir = mkdtempSync(join(tmpdir(), 'deb-test-'));
 	dirs.push(dir);
 	const src = join(dir, 'vscode');
-	const folder = join(dir, 'RSCode-linux-x64');
+	const folder = join(dir, 'GHS-Editor-linux-x64');
 	fakeVscodeSrc(src);
 	fakeFolder(folder, product);
 	const deb = join(dir, 'out.deb');
@@ -47,7 +47,7 @@ function field(control: string, name: string) {
 test.skipIf(skip)('the control file names the package, its version, arch and dependencies, without Microsoft', () => {
 	const { code, control } = build();
 	expect(code).toBe(0);
-	expect(field(control, 'Package')).toBe('rscode');
+	expect(field(control, 'Package')).toBe('ghs-editor');
 	expect(field(control, 'Version')).toMatch(/^1\.150\.0\.1-\d+$/);
 	expect(field(control, 'Architecture')).toBe(debArch);
 	const depends = field(control, 'Depends')!.split(', ');
@@ -73,37 +73,37 @@ test.skipIf(skip)('the files sit where VS Code\'s package puts them, owned by ro
 	const { code, listing, read } = build();
 	expect(code).toBe(0);
 	for (const path of [
-		'./usr/share/rscode/rscode',
-		'./usr/share/rscode/bin/rscode',
-		'./usr/share/rscode/resources/app/product.json',
-		'./usr/share/applications/com.rokartur.rscode.desktop',
-		'./usr/share/applications/com.rokartur.rscode.UrlHandler.desktop',
-		'./usr/share/appdata/com.rokartur.rscode.appdata.xml',
-		'./usr/share/mime/packages/rscode-workspace.xml',
-		'./usr/share/pixmaps/rscode.png',
-		'./usr/share/bash-completion/completions/rscode',
-		'./usr/share/zsh/vendor-completions/_rscode',
+		'./usr/share/ghs-editor/ghs-editor',
+		'./usr/share/ghs-editor/bin/ghs-editor',
+		'./usr/share/ghs-editor/resources/app/product.json',
+		'./usr/share/applications/com.ghsjulian.ghs-editor.desktop',
+		'./usr/share/applications/com.ghsjulian.ghs-editor.UrlHandler.desktop',
+		'./usr/share/appdata/com.ghsjulian.ghs-editor.appdata.xml',
+		'./usr/share/mime/packages/ghs-editor-workspace.xml',
+		'./usr/share/pixmaps/ghs-editor.png',
+		'./usr/share/bash-completion/completions/ghs-editor',
+		'./usr/share/zsh/vendor-completions/_ghs-editor',
 	]) {
 		expect(listing).toContain(` ${path}\n`);
 	}
 	for (const line of listing.trim().split('\n')) {
 		expect(line.split(/\s+/)[1]).toBe('root/root');
 	}
-	expect(read('usr/share/applications/com.rokartur.rscode.desktop')).toContain('Exec=/usr/share/rscode/rscode %F\n');
-	expect(read('usr/share/applications/com.rokartur.rscode.desktop')).toContain('StartupWMClass=com.rokartur.rscode\n');
-	expect(read('usr/share/applications/com.rokartur.rscode.desktop')).toContain('MimeType=inode/directory;application/x-rscode-workspace;\n');
-	expect(read('usr/share/applications/com.rokartur.rscode.UrlHandler.desktop')).toContain('Exec=/usr/share/rscode/rscode --open-url %U\n');
-	expect(read('usr/share/applications/com.rokartur.rscode.UrlHandler.desktop')).toContain('MimeType=x-scheme-handler/rscode;\n');
-	expect(read('usr/share/bash-completion/completions/rscode')).toBe('complete -F _rscode rscode\n');
-	expect(read('usr/share/appdata/com.rokartur.rscode.appdata.xml')).toContain('<id>com.rokartur.rscode.desktop</id>');
+	expect(read('usr/share/applications/com.ghsjulian.ghs-editor.desktop')).toContain('Exec=/usr/share/ghs-editor/ghs-editor %F\n');
+	expect(read('usr/share/applications/com.ghsjulian.ghs-editor.desktop')).toContain('StartupWMClass=com.ghsjulian.ghs-editor\n');
+	expect(read('usr/share/applications/com.ghsjulian.ghs-editor.desktop')).toContain('MimeType=inode/directory;application/x-ghs-editor-workspace;\n');
+	expect(read('usr/share/applications/com.ghsjulian.ghs-editor.UrlHandler.desktop')).toContain('Exec=/usr/share/ghs-editor/ghs-editor --open-url %U\n');
+	expect(read('usr/share/applications/com.ghsjulian.ghs-editor.UrlHandler.desktop')).toContain('MimeType=x-scheme-handler/ghs-editor;\n');
+	expect(read('usr/share/bash-completion/completions/ghs-editor')).toBe('complete -F _ghs-editor ghs-editor\n');
+	expect(read('usr/share/appdata/com.ghsjulian.ghs-editor.appdata.xml')).toContain('<id>com.ghsjulian.ghs-editor.desktop</id>');
 });
 
 test.skipIf(skip)('the maintainer scripts link the command and add no apt repository', () => {
 	const { code, read, mode } = build();
 	expect(code).toBe(0);
-	expect(read('DEBIAN/postinst')).toContain('ln -s /usr/share/rscode/bin/rscode /usr/bin/rscode\n');
-	expect(read('DEBIAN/postrm')).toContain('rm -f /usr/bin/rscode\n');
-	expect(read('DEBIAN/prerm')).toContain('update-alternatives --remove editor /usr/bin/rscode');
+	expect(read('DEBIAN/postinst')).toContain('ln -s /usr/share/ghs-editor/bin/ghs-editor /usr/bin/ghs-editor\n');
+	expect(read('DEBIAN/postrm')).toContain('rm -f /usr/bin/ghs-editor\n');
+	expect(read('DEBIAN/prerm')).toContain('update-alternatives --remove editor /usr/bin/ghs-editor');
 	for (const script of ['postinst', 'postrm', 'prerm']) {
 		const text = read(`DEBIAN/${script}`);
 		expect(text).not.toContain('@@');
@@ -112,7 +112,7 @@ test.skipIf(skip)('the maintainer scripts link the command and add no apt reposi
 		expect(mode(`DEBIAN/${script}`)).toBe(0o755);
 		expect(Bun.spawnSync(['bash', '-n', '-c', text]).exitCode).toBe(0);
 	}
-	expect(mode('usr/share/applications/com.rokartur.rscode.desktop')).toBe(0o644);
+	expect(mode('usr/share/applications/com.ghsjulian.ghs-editor.desktop')).toBe(0o644);
 });
 
 test.skipIf(skip)('a folder without resources/app/product.json fails', () => {

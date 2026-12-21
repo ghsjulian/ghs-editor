@@ -1,3 +1,8 @@
+GHS Editor
+Copyright (c) 2026 - present ghsjulian (Gobindo Bhor)
+
+GHS Editor is a modified version of RSCode, renamed and with a new logo.
+
 RSCode
 Copyright (c) 2026 - present Artur Rok
 

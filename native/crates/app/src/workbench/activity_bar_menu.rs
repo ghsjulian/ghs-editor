@@ -878,7 +878,7 @@ mod tests {
     /// a window follows the pinned view containers another window saves (paneCompositeBar.ts `onDidChangeValue`).
     #[gpui::test]
     fn a_bar_follows_the_pinned_view_containers_another_window_saves(cx: &mut TestAppContext) {
-        let dir = std::env::temp_dir().join(format!("rscode-pinned-other-window-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-pinned-other-window-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("state.vscdb");

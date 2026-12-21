@@ -1,6 +1,6 @@
 {
 	"": [
-		"Norwegian Bokmål translations of the UI strings RSCode shows, keyed as VS Code 1.150.0's localize calls.",
+		"Norwegian Bokmål translations of the UI strings GHS Editor shows, keyed as VS Code 1.150.0's localize calls.",
 		"Do not edit a key: it is upstream's module and message key."
 	],
 	"version": "1.0.0",

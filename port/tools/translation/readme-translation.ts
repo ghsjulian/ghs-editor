@@ -62,7 +62,7 @@ if (import.meta.main) {
 	writeChart('translation', { label: 'UI sites that check the language pack', done: routed.length, total: matched },
 		'Sites with a nonempty entry among those that check the pack', rows);
 	const lines = [
-		`![RSCode checks the language pack at ${routed.length} of ${matched} detected UI sites.](port/assets/translation.svg)`,
+		`![GHS Editor checks the language pack at ${routed.length} of ${matched} detected UI sites.](port/assets/translation.svg)`,
 		'',
 		`A command in the palette and the same command in a menu count separately. Of ${distinct.size} distinct English messages, ${lookedUp} have at least one lookup. A pack entry can keep the English wording.`,
 		'',
@@ -165,7 +165,7 @@ function distinctStrings(sites: ReturnType<typeof inventory>) {
 }
 
 async function languagePack(id: string) {
-	const cache = join(tmpdir(), 'rscode-language-packs');
+	const cache = join(tmpdir(), 'ghs-editor-language-packs');
 	mkdirSync(cache, { recursive: true });
 	const latest = await (await openVsx(`https://open-vsx.org/api/MS-CEINTL/vscode-language-pack-${id}`)).json();
 	const vsix = join(cache, `${id}-${latest.version}.vsix`);

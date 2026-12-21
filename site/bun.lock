@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "rscode-site",
+      "name": "ghs-editor-site",
       "dependencies": {
         "@tanstack/react-router": "^1.171.0",
         "@tanstack/react-start": "^1.170.1",

@@ -9,9 +9,9 @@ function benchmarkRows(notes: string) {
 	return table.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(cell => cell.trim()));
 }
 
-const repo = 'https://github.com/rokartur/rscode';
+const repo = 'https://github.com/ghsjulian/ghs-editor';
 const tagPattern = /^v(\d+\.\d+\.\d+)\.\d+(-insider)?$/;
-const editors = ['RSCode', 'VS Code', 'Zed', 'Winc', 'Wu'];
+const editors = ['GHS Editor', 'VS Code', 'Zed', 'Winc', 'Wu'];
 const colors = ['#f3632f', '#418bd6', '#879299', '#a065c4', '#348869'];
 const panels = [
 	['First window (s)', 'First window', 's'],
@@ -54,7 +54,7 @@ ${cells.map((value, j) => `<g transform="translate(16 ${59 + j * 33})">
 </g>`;
 	});
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="796" height="${chartHeight}" viewBox="0 0 796 ${chartHeight}" role="img" aria-labelledby="title description">
-<title id="title">RSCode ${version} compared with ${new Intl.ListFormat('en').format(apps.slice(1))}</title>
+<title id="title">GHS Editor ${version} compared with ${new Intl.ListFormat('en').format(apps.slice(1))}</title>
 <desc id="description">${panels.map(([key]) => key + ' in that order: ' + values.get(key)!.join(', ')).join('. ')}</desc>
 <style>
 :root{--fg:#1f2328;--card:#f6f8fa;--track:#dfe5ec}
@@ -62,7 +62,7 @@ ${cells.map((value, j) => `<g transform="translate(16 ${59 + j * 33})">
 text{fill:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
 .heading{font-size:18px;font-weight:600}
 </style>
-<text x="14" y="31" class="heading">RSCode ${version}</text>
+<text x="14" y="31" class="heading">GHS Editor ${version}</text>
 <text x="782" y="31" text-anchor="end">Median · Lower is better</text>
 ${plots.join('\n')}
 </svg>\n`;
@@ -70,10 +70,10 @@ ${plots.join('\n')}
 
 export function render(draft: string, tag: string, previous: string) {
 	const match = tagPattern.exec(tag);
-	if (!match || !tagPattern.test(previous) || previous === tag) throw new Error('Expected distinct RSCode version tags');
+	if (!match || !tagPattern.test(previous) || previous === tag) throw new Error('Expected distinct GHS Editor version tags');
 	const version = tag.slice(1);
 	const release = `${repo}/releases/tag/${tag}`;
-	const image = `https://raw.githubusercontent.com/rokartur/rscode/main/port/results/releases/${tag}.svg`;
+	const image = `https://raw.githubusercontent.com/ghsjulian/ghs-editor/main/port/results/releases/${tag}.svg`;
 	const fields = new Map(Object.entries({
 		channel: match[2] ? 'Insiders' : 'Stable', version, upstream: match[1], previous: previous.slice(1), release,
 		assets: `${repo}/releases/download/${tag}`, compare: `${repo}/compare/${previous}...${tag}`,

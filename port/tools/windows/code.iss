@@ -1,15 +1,15 @@
-; RSCode's user and system installers, from upstream build/win32/code.iss.
+; GHS Editor's user and system installers, from upstream build/win32/code.iss.
 ; Built by port/tools/windows/user-setup for one packaged architecture.
 #if InstallTarget == "system"
   #define SetupName "SystemSetup"
   #define PathFlags "; Flags: preservestringtype"
-  #define AppId Arch == "arm64" ? "{{96309A7C-9550-4B14-A754-BD1BA9B82DC8}" : "{{CD9DBE94-3332-47DC-BB79-B1254C595EE0}"
+  #define AppId Arch == "arm64" ? "{{D3C99E72-AD8A-45FE-8B87-57DC3E651303}" : "{{EB434135-4863-4633-9B88-6716EC60C438}"
   #define EnvKey "System\CurrentControlSet\Control\Session Manager\Environment"
   #define OwnershipKey "Software\" + NameShort + "\SystemSetup"
 #else
   #define SetupName "UserSetup"
   #define PathFlags ""
-  #define AppId Arch == "arm64" ? "{{F8F0DCDE-7FF8-4EA7-ACCD-EC89BD74389B}" : "{{E0BD6F48-F8CA-41CD-B30A-442D302CE819}"
+  #define AppId Arch == "arm64" ? "{{6C7ED3A2-D8F1-4B40-9C38-FAC89E1CCD4A}" : "{{6C4CCF72-B546-4A16-973D-B707CF31194D}"
   #define EnvKey "Environment"
 #endif
 #define RegValueName NameShort
@@ -19,9 +19,9 @@ AppId={#AppId}
 AppName={#NameLong}
 AppVerName={#NameLong} {#Version}
 AppPublisher={#NameLong}
-AppPublisherURL=https://github.com/rokartur/rscode
-AppSupportURL=https://github.com/rokartur/rscode/issues
-AppUpdatesURL=https://github.com/rokartur/rscode/releases
+AppPublisherURL=https://github.com/ghsjulian/ghs-editor
+AppSupportURL=https://github.com/ghsjulian/ghs-editor/issues
+AppUpdatesURL=https://github.com/ghsjulian/ghs-editor/releases
 DefaultGroupName={#NameLong}
 AllowNoIcons=yes
 OutputDir={#OutputDir}
@@ -118,7 +118,7 @@ begin
   if FileSize(Manifest, Size) and (Size <= 65536) then
     if LoadStringFromFile(Manifest, Product) and
       (Pos(#10#9 + '"target": "{#InstallTarget}"', Product) > 0) then exit;
-  Result := 'Choose a separate folder. This folder already contains a different or unrecognized RSCode installation.';
+  Result := 'Choose a separate folder. This folder already contains a different or unrecognized GHS Editor installation.';
 end;
 
 #if InstallTarget == "system"

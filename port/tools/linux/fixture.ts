@@ -21,9 +21,9 @@ export function fakeVscodeSrc(dir: string) {
 // icon, and resources/app/product.json with the fields the script reads.
 export function fakeFolder(dir: string, product: Record<string, unknown> | null) {
 	mkdirSync(dir, { recursive: true });
-	copyFileSync(realpathSync(realTrue()), join(dir, 'rscode'));
-	write(join(dir, 'bin/rscode'), '#!/usr/bin/env sh\nexit 0\n', 0o755);
-	write(join(dir, 'rscode.png'), 'png');
+	copyFileSync(realpathSync(realTrue()), join(dir, 'ghs-editor'));
+	write(join(dir, 'bin/ghs-editor'), '#!/usr/bin/env sh\nexit 0\n', 0o755);
+	write(join(dir, 'ghs-editor.png'), 'png');
 	write(join(dir, 'resources/app/package.json'), '{}');
 	if (product) {
 		write(join(dir, 'resources/app/product.json'), JSON.stringify(product));
@@ -34,4 +34,4 @@ function realTrue() {
 	return ['/usr/bin/true', '/bin/true'].find(existsSync)!;
 }
 
-export const stable = { version: '1.150.0', release: 1, quality: 'stable', applicationName: 'rscode', nameLong: 'RSCode', nameShort: 'RSCode', linuxDesktopName: 'com.rokartur.rscode', linuxIconName: 'rscode', urlProtocol: 'rscode' };
+export const stable = { version: '1.150.0', release: 1, quality: 'stable', applicationName: 'ghs-editor', nameLong: 'GHS Editor', nameShort: 'GHS Editor', linuxDesktopName: 'com.ghsjulian.ghs-editor', linuxIconName: 'ghs-editor', urlProtocol: 'ghs-editor' };

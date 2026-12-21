@@ -209,7 +209,7 @@ fn copied_extension_info_names_its_store_and_skips_a_missing_link() {
 /// written to storage, so the extensions the host starts with are the only place the flags can take effect.
 #[test]
 fn the_command_line_flags_disable_extensions_at_startup() {
-    let dir = std::env::temp_dir().join(format!("rscode-disable-in-env-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-disable-in-env-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let scan = |name: &str, is_builtin: bool| {
         let folder = dir.join(name);

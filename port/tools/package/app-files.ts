@@ -1,4 +1,4 @@
-// The app folder of a packaged RSCode, the same on every OS (port/tools/linux/package-linux, port/tools/macos/package-app):
+// The app folder of a packaged GHS Editor, the same on every OS (port/tools/linux/package-linux, port/tools/macos/package-app):
 // package.json, the extension host bundle, the upstream media the workbench reads,
 // the shipped built-in extensions (port/tools/package/shipped-files.ts, with port/patches/extensions-*.patch applied) with the
 // packages they and the host resolve, the licenses; and the update feed entries of port/notes.md "Update feed".
@@ -242,7 +242,7 @@ export async function rebuildNativeModule(file: string, app: string, copiedEntri
 	if (!source || dir !== 'node_modules' || !rest.length) {
 		throw new Error(`cannot rebuild ${relative(app, file)}: not in a copied pnpm entry`);
 	}
-	using scratch = mkdtempDisposableSync(join(tmpdir(), 'rscode-native-'));
+	using scratch = mkdtempDisposableSync(join(tmpdir(), 'ghs-editor-native-'));
 	const nodeModules = join(realpathSync(scratch.path), 'node_modules');
 	cpSync(join(source, 'node_modules'), nodeModules, { recursive: true, dereference: true });
 	const built = join(nodeModules, ...rest);

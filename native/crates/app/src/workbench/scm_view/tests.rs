@@ -1002,7 +1002,7 @@ fn the_count_badge_all_sums_every_repository(cx: &mut TestAppContext) {
 #[gpui::test]
 fn the_active_editor_reveals_its_scm_resource(cx: &mut TestAppContext) {
     let (workbench, _receiver, cx) = workbench_in("scm-auto-reveal", cx);
-    let root = std::env::temp_dir().join(format!("rscode-scm-auto-reveal-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("ghs-editor-scm-auto-reveal-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(&root).unwrap();
     for name in ["a.txt", "b.txt", "staged.txt"] {

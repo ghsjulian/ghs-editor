@@ -21,8 +21,8 @@ A package is two layers. The inner one is the app folder, which `port/tools/pack
 
 | Part | Comes from |
 |---|---|
-| The `rscode` binary | `cargo gc build --release -p app`, from `native/target/release` or the target triple's folder for another arch. The release profile (`native/Cargo.toml`) uses fat LTO in one codegen unit, for size: 70.3 MB on macOS arm64, 90.0 MB without it (`port/notes.md`, "Build speed"). |
-| `bun` in `Contents/Resources` | The host's own bun, or for another arch the pinned release that `port/tools/macos/package-app` downloads and checks against a SHA-256 in the script. On macOS it is not put in `Contents/MacOS`: LaunchServices registers every Mach-O there as the bundle's executable, so the extension host gets a second app registration and a second, bouncing Dock icon. `exthost/src/lib.rs::Runtime::executable` finds it there, and still accepts older bundles that keep it beside `rscode`. |
+| The `ghs-editor` binary | `cargo gc build --release -p app`, from `native/target/release` or the target triple's folder for another arch. The release profile (`native/Cargo.toml`) uses fat LTO in one codegen unit, for size: 70.3 MB on macOS arm64, 90.0 MB without it (`port/notes.md`, "Build speed"). |
+| `bun` in `Contents/Resources` | The host's own bun, or for another arch the pinned release that `port/tools/macos/package-app` downloads and checks against a SHA-256 in the script. On macOS it is not put in `Contents/MacOS`: LaunchServices registers every Mach-O there as the bundle's executable, so the extension host gets a second app registration and a second, bouncing Dock icon. `exthost/src/lib.rs::Runtime::executable` finds it there, and still accepts older bundles that keep it beside `ghs-editor`. |
 | `product.json` | `port/tools/package/app-files.ts::buildProduct`: upstream's `product.json`, then `port/product.json`, then `version`, `quality`, `commit` and `date`. |
 | `out-exthost/bootstrap-exthost.js` | `port/tools/build/build-exthost`. |
 | `extensions/` | The built extensions folder that `VSCODE_GPUI_EXTENSIONS` names, filtered by `port/tools/package/shipped-files.ts::shippedBuiltins`, with `port/patches/extensions-*.patch` applied to the copy. |
@@ -50,7 +50,7 @@ All of it is in `port/tools/macos/package-app`, in this order. The order is the 
 2. Sign `bun` with the entitlements `allow-jit`, `allow-unsigned-executable-memory` and `disable-library-validation`: JavaScriptCore needs the first two, and bun loads native modules signed by others.
 3. Sign the bundle, with the same entitlements.
 4. With `NOTARIZE=1`: zip, `notarytool submit --wait`, `stapler staple`.
-5. `codesign --verify --deep --strict`. Only when it passes: make the update zip and write the feed entries. The zip is made with `ditto --norsrc --noextattr`: without them it holds `._` files, other unzippers write them into the bundle, and the seal breaks ("RSCode is damaged"). The script fails when the zip holds one.
+5. `codesign --verify --deep --strict`. Only when it passes: make the update zip and write the feed entries. The zip is made with `ditto --norsrc --noextattr`: without them it holds `._` files, other unzippers write them into the bundle, and the seal breaks ("GHS Editor is damaged"). The script fails when the zip holds one.
 6. `spctl -a`, as the exit code. Where Gatekeeper assessments are disabled it accepts any bundle, so the script reports "not assessed" and exits 3 instead of a pass.
 
 What it needs, by name. No private key and no password is in the repository; `port/notes.md`, "Signing", names the identity and its Team ID:
@@ -67,9 +67,9 @@ To provision or rotate the environment, export the Developer ID Application cert
 
 ### Microsoft Store
 
-Reserve RSCode as an MSIX app in Partner Center. From Product identity copy `Package/Identity/Name`, `Package/Identity/Publisher` and `Package/Properties/PublisherDisplayName` into GitHub Actions repository variables `STORE_IDENTITY_NAME`, `STORE_PUBLISHER` and `STORE_PUBLISHER_DISPLAY_NAME`. These fields go into the public manifest. Set the name last to enable packaging on stable releases.
+Reserve GHS Editor as an MSIX app in Partner Center. From Product identity copy `Package/Identity/Name`, `Package/Identity/Publisher` and `Package/Properties/PublisherDisplayName` into GitHub Actions repository variables `STORE_IDENTITY_NAME`, `STORE_PUBLISHER` and `STORE_PUBLISHER_DISPLAY_NAME`. These fields go into the public manifest. Set the name last to enable packaging on stable releases.
 
-Run Microsoft Store on `main` to package the latest stable release. The workflow verifies the portable archives against the release digests and creates `store-x64` and `store-arm64`. Extract the two MSIX files from the combined `RSCode-Microsoft-Store` artifact and submit both in one Partner Center submission. Microsoft signs them. The editor runs desktop processes for terminals, language servers and extensions, which is why the manifest requests `runFullTrust`. Check the packaged app, terminal, extension host and opening a folder from the command line on Windows before publishing. Manual runs only package the release.
+Run Microsoft Store on `main` to package the latest stable release. The workflow verifies the portable archives against the release digests and creates `store-x64` and `store-arm64`. Extract the two MSIX files from the combined `GHS-Editor-Microsoft-Store` artifact and submit both in one Partner Center submission. Microsoft signs them. The editor runs desktop processes for terminals, language servers and extensions, which is why the manifest requests `runFullTrust`. Check the packaged app, terminal, extension host and opening a folder from the command line on Windows before publishing. Manual runs only package the release.
 
 After the first Store publication, optionally enable submission on stable releases. Associate an Entra application with Partner Center and grant it permission to manage submissions for this product. Configure a GitHub Actions federated credential with the repository's `microsoft-store` environment as its subject and audience `api://AzureADTokenExchange`. Restrict this environment to release tags and require a release reviewer. Set its variables `STORE_PRODUCT_ID` (Store ID), `STORE_CLIENT_ID` and `STORE_TENANT_ID`. No client secret is needed.
 
@@ -83,7 +83,7 @@ Review the commit before approving the `windows-signing` environment. Only the t
 
 The x64 artifact contains both the current-user and all-users installers, signed as one batch. Verify both signatures before uploading them and omit the SystemSetup row if the signed asset is not published. To update a system installation, download the newer SystemSetup and run it as an administrator; the in-place user updater is unchanged. ARM64 SystemSetup has no signing lane.
 
-After a successful Windows x64 run, GitHub Actions commits the installer to the `windows-installer` branch as `RSCodeUserSetup-x64.exe` using Git LFS. The branch gets the signed installer when signing runs and the unsigned installer for ordinary manual runs. The Microsoft Store workflow still requires archives for both architectures, so publishing a stable release to the Store requires a separately built arm64 archive.
+After a successful Windows x64 run, GitHub Actions commits the installer to the `windows-installer` branch as `GHS-EditorUserSetup-x64.exe` using Git LFS. The branch gets the signed installer when signing runs and the unsigned installer for ordinary manual runs. The Microsoft Store workflow still requires archives for both architectures, so publishing a stable release to the Store requires a separately built arm64 archive.
 
 **Trap:** the login keychain stays locked in an ssh session, so codesign with a Developer ID fails there with `errSecInternalComponent`. `inGuiSession` in `port/tools/macos/package-app` writes the commands to a `.command` file that Terminal opens in the GUI session and waits for its exit code. A build machine with no user logged in at the screen cannot sign with a Developer ID.
 
@@ -117,12 +117,12 @@ The helper is the app's own executable: `app/src/main.rs` hands `app/src/update/
 
 ## Flatpak and Snap previews
 
-After `port/tools/linux/package-linux`, run `port/tools/linux/store-packages native/target/RSCode-linux-x64` on x64 or replace `x64` with `arm64` on arm64. Install `snapd` and `flatpak` on the builder. The script stages one private copy, removes `updateUrl` from its product metadata and writes `.snap` and `.flatpak` beside the archive. Insiders uses the Flatpak beta branch and Snap grade devel. The archive keeps its feed.
+After `port/tools/linux/package-linux`, run `port/tools/linux/store-packages native/target/GHS-Editor-linux-x64` on x64 or replace `x64` with `arm64` on arm64. Install `snapd` and `flatpak` on the builder. The script stages one private copy, removes `updateUrl` from its product metadata and writes `.snap` and `.flatpak` beside the archive. Insiders uses the Flatpak beta branch and Snap grade devel. The archive keeps its feed.
 
 Only install local files from a trusted build. Neither package has a store listing or automatic updates yet. To upgrade, install the newer file. The Snap has classic access, and the Flatpak can read and write host projects and request host commands.
 
-- Flatpak uses GNOME SDK 50 for WebKitGTK 4.1 and development tools. Install with `flatpak install --user ./RSCode-<version>-linux-x64.flatpak`, then run `flatpak run io.github.rokartur.rscode`. Run `flatpak-spawn --host bash` in the integrated terminal for the host shell.
-- Snap uses the same host libraries as the Linux archive. Install with `sudo snap install --classic --dangerous ./RSCode-<version>-linux-x64.snap`, then run `snap run rscode`. The local file lacks a store signature, which is why snapd requires `--dangerous`.
+- Flatpak uses GNOME SDK 50 for WebKitGTK 4.1 and development tools. Install with `flatpak install --user ./GHS-Editor-<version>-linux-x64.flatpak`, then run `flatpak run io.github.ghsjulian.ghs-editor`. Run `flatpak-spawn --host bash` in the integrated terminal for the host shell.
+- Snap uses the same host libraries as the Linux archive. Install with `sudo snap install --classic --dangerous ./GHS-Editor-<version>-linux-x64.snap`, then run `snap run ghs-editor`. The local file lacks a store signature, which is why snapd requires `--dangerous`.
 
 For store distribution, register the Snap name and obtain classic approval before uploading. Flathub needs its own reviewed manifest with pinned release sources for both architectures and AppStream metadata. The Linux workflow publishes neither package to a store.
 
@@ -166,12 +166,12 @@ Review the generated Markdown and [versioned SVG](../port/results/releases/v1.15
 - `bun test port/tools/linux/store-packages.test.ts` checks both channels on Linux with snapd, squashfs-tools, flatpak and ostree. In containers without user namespaces, `FLATPAK_UNSANDBOXED_ICON_CHECK=1` runs the icon validator directly for the repository icon.
 - `bun test port/tools/linux/pacman.test.ts` after a change to `port/tools/linux/pacman` or `port/tools/linux/system-files.ts` (it checks `.PKGINFO`, layout, permissions and, when `pacman` is installed, `pacman -Qpi` and `pacman -Qpl`).
 - `bun test port/tools/linux/rpm.test.ts` after a change to `port/tools/linux/rpm`, `port/tools/linux/system-files.ts` or `port/tools/linux/code.spec.template` (it skips where `rpmbuild` is missing, macOS); then install the package with `dnf install` on a clean Fedora (`port/notes.md` milestone 23, "RPM package").
-- `bun test port/tools/linux/deb.test.ts` after a change to `port/tools/linux/deb` or its templates (it skips where `dpkg-deb` is missing, macOS); then install the package on a clean Ubuntu 24.04 and Debian 13 and run `port/tools/linux/smoke` with `APP=/usr/share/rscode/rscode` (`port/notes.md` milestone 23, "Debian package").
+- `bun test port/tools/linux/deb.test.ts` after a change to `port/tools/linux/deb` or its templates (it skips where `dpkg-deb` is missing, macOS); then install the package on a clean Ubuntu 24.04 and Debian 13 and run `port/tools/linux/smoke` with `APP=/usr/share/ghs-editor/ghs-editor` (`port/notes.md` milestone 23, "Debian package").
 - `port/tools/ci/check-licenses` after a new crate, `port/tools/privacy/telemetry-source-check` after a change to what ships.
 
 ## Installer artwork and repository preview
 
 - On the Studio with uv installed, run `port/tools/infra/studio 'DMG=1 port/tools/macos/package-app'` with the usual signing options to add a disk image next to the update zip. The app inside retains its signature and any stapled ticket. The disk image itself is unsigned. The feed continues to point to the zip.
-- For a layout check with an existing bundle, run `port/tools/infra/studio 'uvx --from dmgbuild==1.6.7 dmgbuild -s port/tools/macos/dmg.py -D app=native/target/RSCode.app RSCode native/target/RSCode.dmg'`. Keep the 817 × 522 background and its 1634 × 1044 Retina counterpart aligned with `port/tools/macos/dmg.py` `icon_locations`.
+- For a layout check with an existing bundle, run `port/tools/infra/studio 'uvx --from dmgbuild==1.6.7 dmgbuild -s port/tools/macos/dmg.py -D app=native/target/GHS-Editor.app GHS Editor native/target/GHS-Editor.dmg'`. Keep the 817 × 522 background and its 1634 × 1044 Retina counterpart aligned with `port/tools/macos/dmg.py` `icon_locations`.
 - Windows setup reads `port/assets/wizard.bmp` and `port/assets/wizard-small.bmp` through `port/tools/windows/code.iss` `WizardImageFile` and `WizardSmallImageFile`. Check the welcome, license and finish pages in an interactive install.
 - Upload `port/assets/social-preview.png` in the repository's Settings → General → Social preview. GitHub stores this separately from the README.

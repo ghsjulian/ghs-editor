@@ -18,7 +18,7 @@ fn workbench_with<'a>(name: &str, cx: &'a mut TestAppContext) -> (gpui::Entity<W
     let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
     let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
     let theme = load_theme(&[themes], "Dark Modern").unwrap();
-    let dir = std::env::temp_dir().join(format!("rscode-tree-view-{}-{name}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-tree-view-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let manifest = json!({ "name": "trees", "publisher": "test", "version": "1.0.0", "engines": { "vscode": "*" },
@@ -86,7 +86,7 @@ fn rows(workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext) -> Vec<
 #[gpui::test]
 fn a_view_when_reads_the_workbench_and_trust_keys(cx: &mut TestAppContext) {
     let (workbench, cx, _receiver) = workbench_with("when-keys", cx);
-    let dir = std::env::temp_dir().join(format!("rscode-tree-view-{}-when-keys-views", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-tree-view-{}-when-keys-views", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let views = [("test.state", "workbenchState == empty"), ("test.trusted", "isWorkspaceTrusted"), ("test.never", "workbenchState == folder")];

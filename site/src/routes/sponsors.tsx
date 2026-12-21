@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sponsors")({
   head: () =>
     pageHead(
       "/sponsors/",
-      "Sponsor RSCode",
+      "Sponsor GHS Editor",
       "Support extension compatibility, performance testing and releases for macOS, Linux and Windows. Explore individual and company sponsorships on GitHub.",
     ),
   component: Sponsors,
@@ -27,15 +27,15 @@ function Sponsors() {
     <div className="mx-auto max-w-[820px] px-5 pt-8 pb-20 [--indent:0px] sm:px-6 sm:pt-10 sm:pb-28">
       <header className="flex items-center justify-between text-sm">
         <a href="/" className="inline-flex items-center gap-2 font-medium hover:underline">
-          <img src={mark} width="32" height="32" alt="" /> RSCode
+          <img src={mark} width="32" height="32" alt="" /> GHS Editor
         </a>
         <a href="/" className="underline underline-offset-4">
-          Back to RSCode ↗
+          Back to GHS Editor ↗
         </a>
       </header>
       <main className="text-[15px] tracking-[-0.012em]">
         <h1 className="mt-9 mb-3.5 text-[32px]/[1.1] font-medium tracking-[-0.05em] sm:text-[44px]">
-          Sponsor RSCode
+          Sponsor GHS Editor
         </h1>
         <p className="max-w-[570px] text-fg/75">
           Help keep your VS Code extensions working in a native Rust editor. Sponsorship funds
@@ -79,7 +79,7 @@ function Sponsors() {
           Who Will See Your Company?
         </h2>
         <p className="max-w-[570px] text-fg/75">
-          RSCode has over{" "}
+          GHS Editor has over{" "}
           <a className="font-medium underline underline-offset-4" href={repo}>
             14,000 stars
           </a>{" "}

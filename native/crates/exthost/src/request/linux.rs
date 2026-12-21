@@ -176,7 +176,7 @@ mod tests {
         use std::process::Command;
         use std::time::{Duration, Instant};
 
-        const URL: &str = "RSCODE_TEST_STALLED_DOWNLOAD";
+        const URL: &str = "GHS_EDITOR_TEST_STALLED_DOWNLOAD";
         if let Ok(url) = std::env::var(URL) {
             let direct = SessionProxy { rules: String::new(), bypass_rules: String::new() };
             super::send(&Request::get(&url), Some(&direct), None).unwrap();

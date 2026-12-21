@@ -96,7 +96,7 @@ function checkCrateTable() {
 }
 
 // Only walk the orchestration directories. Other sessions can have worktrees under .agents.
-const docs = ['docs', '.agents/profiles', '.agents/workflows', '.agents/skills/rscode-team'].flatMap(dir => {
+const docs = ['docs', '.agents/profiles', '.agents/workflows', '.agents/skills/ghs-editor-team'].flatMap(dir => {
 	const path = join(root, dir);
 	if (!existsSync(path)) {
 		return [];

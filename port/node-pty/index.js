@@ -24,7 +24,7 @@ class Pty extends EventEmitter {
 	constructor(file, args, options) {
 		super();
 		if (!available()) {
-			throw new Error('node-pty: this RSCode extension host has no pseudo-terminal (Bun on macOS or Linux only)');
+			throw new Error('node-pty: this GHS Editor extension host has no pseudo-terminal (Bun on macOS or Linux only)');
 		}
 		const argv = typeof args === 'string' ? args.split(/\s+/).filter(Boolean) : [...(args ?? [])];
 		this.cols = options.cols > 0 ? options.cols : DEFAULT_COLS;

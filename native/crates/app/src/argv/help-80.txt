@@ -1,8 +1,8 @@
-RSCode 1.147.0
+GHS Editor 1.147.0
 
-Usage: rscode [options] [paths...]
+Usage: ghs-editor [options] [paths...]
 
-To read from stdin, append '-' (e.g. 'ps aux | grep code | rscode -')
+To read from stdin, append '-' (e.g. 'ps aux | grep code | ghs-editor -')
 
 Options
   -d --diff <file> <file>                    Compare two files with each

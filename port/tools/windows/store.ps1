@@ -44,7 +44,7 @@ try {
  IgnorableNamespaces="uap uap5 rescap">
   <Identity Name="" Publisher="" Version="$storeVersion" ProcessorArchitecture="$Arch"/>
   <Properties>
-    <DisplayName>RSCode</DisplayName>
+    <DisplayName>GHS Editor</DisplayName>
     <PublisherDisplayName/>
     <Logo>StoreAssets\logo50.png</Logo>
   </Properties>
@@ -53,12 +53,12 @@ try {
   </Dependencies>
   <Resources><Resource Language="en-US"/></Resources>
   <Applications>
-    <Application Id="RSCode" Executable="rscode.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="RSCode" Description="Code editor" BackgroundColor="transparent"
+    <Application Id="GHS Editor" Executable="ghs-editor.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="GHS Editor" Description="Code editor" BackgroundColor="transparent"
         Square44x44Logo="StoreAssets\logo44.png" Square150x150Logo="StoreAssets\logo150.png"/>
       <Extensions>
         <uap5:Extension Category="windows.appExecutionAlias">
-          <uap5:AppExecutionAlias><uap5:ExecutionAlias Alias="rscode.exe"/></uap5:AppExecutionAlias>
+          <uap5:AppExecutionAlias><uap5:ExecutionAlias Alias="ghs-editor.exe"/></uap5:AppExecutionAlias>
         </uap5:Extension>
       </Extensions>
     </Application>
@@ -70,11 +70,11 @@ $manifest.Package.Identity.SetAttribute('Name', $env:STORE_IDENTITY_NAME)
 $manifest.Package.Identity.SetAttribute('Publisher', $env:STORE_PUBLISHER)
 $manifest.Package.Properties.PublisherDisplayName = $env:STORE_PUBLISHER_DISPLAY_NAME
 $manifest.Save("$dir/AppxManifest.xml")
-$file = "RSCode-$Version-$Arch.msix"
+$file = "GHS-Editor-$Version-$Arch.msix"
 & $makeappx.FullName pack /d $dir /p $file /o
 if ($LASTEXITCODE) { throw 'MakeAppx pack failed' }
 $check = "$dir-check"
 & $makeappx.FullName unpack /p $file /d $check /o
 if ($LASTEXITCODE) { throw 'MakeAppx unpack failed' }
 $packed = Get-Content -Raw "$check/resources/app/product.json" | ConvertFrom-Json -AsHashtable
-if ($packed.updateUrl -or !(Test-Path "$check/rscode.exe") -or !(Test-Path "$check/bun.exe")) { throw 'Invalid Store payload' }
+if ($packed.updateUrl -or !(Test-Path "$check/ghs-editor.exe") -or !(Test-Path "$check/bun.exe")) { throw 'Invalid Store payload' }

@@ -412,7 +412,7 @@ mod tests {
         let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
         let colors = crate::terminal::colors::TerminalColors::new(&crate::theme::load_theme(&[themes], "Dark Modern").unwrap());
 
-        let folder = std::env::temp_dir().join(format!("rscode-npm-audit-live-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("ghs-editor-npm-audit-live-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(folder.join("package.json"), r#"{"name":"audit-fixture","version":"1.0.0","dependencies":{"lodash":"4.17.15"}}"#).unwrap();

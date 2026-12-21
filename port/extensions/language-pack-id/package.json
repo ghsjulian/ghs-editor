@@ -1,9 +1,9 @@
 {
 	"name": "language-pack-id",
 	"displayName": "Indonesian Language Pack",
-	"description": "Language pack that translates the RSCode UI to Bahasa Indonesia.",
+	"description": "Language pack that translates the GHS Editor UI to Bahasa Indonesia.",
 	"version": "1.0.0",
-	"publisher": "rscode",
+	"publisher": "ghs-editor",
 	"license": "Apache-2.0",
 	"engines": {
 		"vscode": "^1.148.0"

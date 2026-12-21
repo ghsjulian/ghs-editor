@@ -14,22 +14,22 @@ for (const [version, channel] of [['1.151.0.2', 'latest'], ['1.151.0.3-insider',
 			const folder = join(dir, 'AppDir');
 			fakeFolder(folder, stable);
 			const desktop = `${stable.linuxDesktopName}.desktop`;
-			const original = '[Desktop Entry]\nName=RSCode\nIcon=rscode\n\n[Desktop Action new-empty-window]\nName=New Empty Window\n';
+			const original = '[Desktop Entry]\nName=GHS Editor\nIcon=ghs-editor\n\n[Desktop Action new-empty-window]\nName=New Empty Window\n';
 			writeFileSync(join(folder, desktop), original);
-			const name = `RSCode-${version}-linux-${process.arch}.AppImage`;
+			const name = `GHS-Editor-${version}-linux-${process.arch}.AppImage`;
 			const image = join(dir, name);
-			await Bun.$`${join(import.meta.dir, 'appimage')} ${folder} rscode ${image} ${version}`.quiet();
+			await Bun.$`${join(import.meta.dir, 'appimage')} ${folder} ghs-editor ${image} ${version}`.quiet();
 			const info = await Bun.$`${image} --appimage-updateinformation`.text();
-			expect(info.trim()).toBe(`gh-releases-zsync|rokartur|rscode|${channel}|RSCode-*-linux-${process.arch}.AppImage.zsync`);
+			expect(info.trim()).toBe(`gh-releases-zsync|ghsjulian|ghs-editor|${channel}|GHS-Editor-*-linux-${process.arch}.AppImage.zsync`);
 			await Bun.$`${image} --appimage-extract`.cwd(dir).quiet();
-			expect(readFileSync(join(dir, 'squashfs-root', '.DirIcon'))).toEqual(readFileSync(join(folder, 'rscode.png')));
+			expect(readFileSync(join(dir, 'squashfs-root', '.DirIcon'))).toEqual(readFileSync(join(folder, 'ghs-editor.png')));
 			const entry = readFileSync(join(dir, 'squashfs-root', desktop), 'utf8').split('[Desktop Action')[0];
 			expect(entry.split('\n')).toEqual(expect.arrayContaining([
-				'X-AppImage-Name=RSCode',
+				'X-AppImage-Name=GHS Editor',
 				`X-AppImage-Version=${version}`,
 				`X-AppImage-Arch=${process.arch === 'arm64' ? 'aarch64' : 'x86_64'}`,
-				'X-AppImage-Homepage=https://github.com/rokartur/rscode',
-				'X-AppImage-UpdateURL=https://github.com/rokartur/rscode',
+				'X-AppImage-Homepage=https://github.com/ghsjulian/ghs-editor',
+				'X-AppImage-UpdateURL=https://github.com/ghsjulian/ghs-editor',
 			]));
 			expect(readFileSync(join(folder, desktop), 'utf8')).toBe(original);
 			const headers = readFileSync(`${image}.zsync`, 'latin1').split('\n\n')[0].split('\n');

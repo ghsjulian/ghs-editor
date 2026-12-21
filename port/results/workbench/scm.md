@@ -16,7 +16,7 @@ The GitHub runner exports the test runner as its default. In the disposable exte
 ## Earlier runs
 
 Extension integration tests run against the port and the reference on the Mac Studio. Port: `port/scratch`-style
-runner (rscode with `--extensionDevelopmentPath` and `--extensionTestsPath` on the reference checkout's compiled
+runner (ghs-editor with `--extensionDevelopmentPath` and `--extensionTestsPath` on the reference checkout's compiled
 extension, Bun host). Reference: `SHELL=/bin/bash ./scripts/test-integration.sh --suite <name>` in `~/Developer/vscode-ref`.
 
 | suite | port passing | port pending | port failing | reference passing | reference pending | reference failing |

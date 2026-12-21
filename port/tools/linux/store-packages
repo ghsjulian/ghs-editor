@@ -14,13 +14,13 @@ const productFile = 'resources/app/product.json';
 const product = JSON.parse(readFileSync(join(folder, productFile), 'utf8'));
 const name = product.applicationName;
 const version = displayVersion(product);
-const output = join(dirname(folder), `RSCode-${version}-linux-${process.arch}`);
+const output = join(dirname(folder), `GHS-Editor-${version}-linux-${process.arch}`);
 const insider = product.quality === 'insider';
-const id = 'io.github.rokartur.rscode';
+const id = 'io.github.ghsjulian.ghs-editor';
 const arch = ({ x64: 'amd64', arm64: 'arm64' } as Record<string, string>)[process.arch];
 if (!arch) throw new Error(`Unsupported architecture: ${process.arch}`);
 
-const work = mkdtempSync(join(tmpdir(), 'rscode-packages-'));
+const work = mkdtempSync(join(tmpdir(), 'ghs-editor-packages-'));
 try {
 	const snap = join(work, 'snap');
 	const app = join(snap, 'app');
@@ -40,7 +40,7 @@ try {
 	writeFileSync(join(snap, 'meta/snap.yaml'), `name: ${name}
 version: '${version}'
 summary: Native code editor built with Rust and GPUI
-description: RSCode runs Visual Studio Code extensions on Bun.
+description: GHS Editor runs Visual Studio Code extensions on Bun.
 license: Apache-2.0
 base: core24
 grade: ${insider ? 'devel' : 'stable'}

@@ -22,7 +22,7 @@ fn empty_window(cx: &mut TestAppContext) -> (gpui::Entity<Workbench>, gpui::AnyW
     let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
     let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
     let theme = load_theme(&[themes], "Dark Modern").unwrap();
-    let user_data = std::env::temp_dir().join("rscode-switch-window-user");
+    let user_data = std::env::temp_dir().join("ghs-editor-switch-window-user");
     let settings = Arc::new(Mutex::new(Settings::load(Registry::with_extensions(&[]), user_data.clone(), None)));
     // Closing the last window saves the windows state on Linux and Windows (lifecycle.rs `save_windows_state`), which reads AppState.
     cx.update(|cx| {
@@ -262,7 +262,7 @@ fn switch_window_lists_the_windows_and_closes_one_from_its_row(cx: &mut TestAppC
 /// in the window whose folder holds it (`findWindowOnFile`), the nearest folder first, not in the last active window.
 #[gpui::test]
 fn a_file_opens_in_the_window_whose_folder_holds_it(cx: &mut TestAppContext) {
-    let dir = std::env::temp_dir().join(format!("rscode-window-on-file-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-window-on-file-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("project/sub")).unwrap();
     std::fs::write(dir.join("project/top.txt"), "").unwrap();
@@ -328,7 +328,7 @@ fn toggle_full_screen_is_native_full_screen_by_default(cx: &mut TestAppContext) 
 #[cfg(target_os = "macos")]
 #[gpui::test]
 fn toggle_full_screen_with_native_full_screen_off_is_simple_full_screen(cx: &mut TestAppContext) {
-    let user = std::env::temp_dir().join(format!("rscode-simple-full-screen-{}", std::process::id()));
+    let user = std::env::temp_dir().join(format!("ghs-editor-simple-full-screen-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&user);
     std::fs::create_dir_all(&user).unwrap();
     std::fs::write(user.join("settings.json"), r#"{ "window.nativeFullScreen": false }"#).unwrap();
@@ -350,7 +350,7 @@ fn toggle_full_screen_with_native_full_screen_off_is_simple_full_screen(cx: &mut
 /// the window count never drops to zero and the app does not quit, even with `QuitMode::LastWindowClosed`.
 #[gpui::test]
 fn relaunching_the_last_window_does_not_quit_the_app(cx: &mut TestAppContext) {
-    let dir = std::env::temp_dir().join(format!("rscode-relaunch-folder-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-relaunch-folder-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let (workbench, window) = empty_window(cx);
@@ -394,7 +394,7 @@ fn relaunching_the_last_window_does_not_quit_the_app(cx: &mut TestAppContext) {
 /// placeholder replaces it.
 #[gpui::test]
 fn a_folder_opened_in_this_window_keeps_the_window_and_releases_the_old_workbench(cx: &mut TestAppContext) {
-    let dir = std::env::temp_dir().join(format!("rscode-load-in-window-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-load-in-window-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("project")).unwrap();
     std::fs::write(dir.join("a.txt"), "a").unwrap();
@@ -461,7 +461,7 @@ fn a_reloaded_window_keeps_its_title_bar_style(cx: &mut TestAppContext) {
 
 /// A scratch dir holding `p/sub/deep.txt`, a local folder on `p`, and a `vscode-vfs` folder at the same path.
 fn local_and_vfs(name: &str) -> (PathBuf, config::workspace::Workspace, config::workspace::Workspace) {
-    let dir = std::env::temp_dir().join(format!("rscode-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("p/sub")).unwrap();
     std::fs::write(dir.join("p/sub/deep.txt"), "").unwrap();

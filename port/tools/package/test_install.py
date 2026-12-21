@@ -42,7 +42,7 @@ class InstallerTest(unittest.TestCase):
 
     def test_brew(self):
         installer["macos"]("arm64")
-        self.run.assert_called_once_with("brew", "install", "--cask", "rscode")
+        self.run.assert_called_once_with("brew", "install", "--cask", "ghs-editor")
         self.download.assert_not_called()
 
     @patch("os.path.lexists", return_value=False)
@@ -57,7 +57,7 @@ class InstallerTest(unittest.TestCase):
         self.assertEqual(execute.call_args_list[0].args[0][0], "ditto")
         self.assertEqual(execute.call_args_list[1].args[0][0], "codesign")
         self.run.assert_called_once_with(
-            "mv", "-n", tmp / "RSCode.app", Path("/Applications/RSCode.app")
+            "mv", "-n", tmp / "GHS-Editor.app", Path("/Applications/GHS-Editor.app")
         )
 
     @patch("subprocess.run")
@@ -72,7 +72,7 @@ class InstallerTest(unittest.TestCase):
         installer["windows"]("x64")
         self.assertEqual(
             self.run.call_args_list,
-            [call("scoop", "bucket", "add", "extras"), call("scoop", "install", "extras/rscode")],
+            [call("scoop", "bucket", "add", "extras"), call("scoop", "install", "extras/ghs-editor")],
         )
         self.download.assert_not_called()
 
@@ -143,9 +143,9 @@ class WrapperTest(unittest.TestCase):
         with patch("subprocess.Popen") as popen:
             process = popen.return_value.__enter__.return_value
             process.wait.side_effect = [subprocess.TimeoutExpired("brew", 1), 0]
-            installer["run"]("brew", "install", "--cask", "rscode")
+            installer["run"]("brew", "install", "--cask", "ghs-editor")
             self.assertEqual(popen.call_args.kwargs["stderr"], subprocess.STDOUT)
-        self.assertIn("Installing RSCode with Homebrew", output.getvalue())
+        self.assertIn("Installing GHS Editor with Homebrew", output.getvalue())
         self.assertIn("00:00", output.getvalue())
         self.assertTrue(output.getvalue().endswith("\r"))
 
@@ -156,14 +156,14 @@ class TerminalTest(unittest.TestCase):
     def test_orange_accents(self, output):
         output.isatty = lambda: True
         installer["heading"]()
-        installer["status"]("Download", "RSCode")
+        installer["status"]("Download", "GHS Editor")
         installer["progress"](1, 2)
         orange = installer["ORANGE"]
         self.assertIn(orange, ("38;2;232;116;63", "38;5;202"))
-        self.assertIn(f"\033[1;{orange}mRSCode", output.getvalue())
+        self.assertIn(f"\033[1;{orange}mGHS Editor", output.getvalue())
         self.assertEqual(output.getvalue().count(f"\033[{orange}m"), 2)
         output.isatty = lambda: False
-        self.assertEqual(installer["paint"]("RSCode", orange), "RSCode")
+        self.assertEqual(installer["paint"]("GHS Editor", orange), "GHS Editor")
 
     @patch.dict(os.environ, {"NO_COLOR": "1"})
     @patch("shutil.which", return_value=None)
@@ -176,7 +176,7 @@ class TerminalTest(unittest.TestCase):
             ):
                 output.isatty = lambda: True
                 installer["heading"]()
-                installer["status"]("Download", "RSCode-1.151.0.1-linux-arm64.AppImage")
+                installer["status"]("Download", "GHS-Editor-1.151.0.1-linux-arm64.AppImage")
                 installer["progress"](50 * 2**20, 100 * 2**20)
                 installer["choose_method"]()
                 result = output.getvalue()
@@ -204,10 +204,10 @@ class DownloadTest(unittest.TestCase):
 
     def test_release_names_and_digest(self):
         for kind, filename in (
-            ("exe", "RSCodeUserSetup-arm64-1.151.0.1.exe"),
-            ("zip", "RSCode-1.151.0.1-darwin-arm64.zip"),
-            ("deb", "RSCode-1.151.0.1-linux-arm64.deb"),
-            ("pacman", "RSCode-1.151.0.1-linux-arm64.pacman"),
+            ("exe", "GHS-EditorUserSetup-arm64-1.151.0.1.exe"),
+            ("zip", "GHS-Editor-1.151.0.1-darwin-arm64.zip"),
+            ("deb", "GHS-Editor-1.151.0.1-linux-arm64.deb"),
+            ("pacman", "GHS-Editor-1.151.0.1-linux-arm64.pacman"),
         ):
             for digest in (None, "0" * 64, hashlib.sha256(b"test").hexdigest()):
                 asset = {"name": filename, "digest": "sha256:" + digest if digest else None}

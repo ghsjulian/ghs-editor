@@ -142,7 +142,7 @@ fn bundled_runtime_paths(exe: &Path, file: &str) -> Vec<PathBuf> {
     let dir = exe.parent();
     let mut paths = Vec::new();
     if cfg!(target_os = "macos")
-        && exe.ends_with("Contents/MacOS/rscode")
+        && exe.ends_with("Contents/MacOS/ghs-editor")
         && let Some(contents) = dir.and_then(Path::parent)
     {
         paths.push(contents.join("Resources").join(file));
@@ -156,7 +156,7 @@ fn bundled_runtime_paths(exe: &Path, file: &str) -> Vec<PathBuf> {
 impl Runtime {
     /// The bundled runtime, else the one on PATH. A macOS bundle ships bun in Contents/Resources: a Mach-O in
     /// Contents/MacOS is registered by LaunchServices as a second GUI app of the bundle, which paints a second,
-    /// bouncing Dock icon for the extension host. Older bundles keep it beside rscode and are still accepted.
+    /// bouncing Dock icon for the extension host. Older bundles keep it beside ghs-editor and are still accepted.
     pub fn executable(self) -> PathBuf {
         let name = match self {
             Runtime::Bun => "bun",
@@ -263,7 +263,7 @@ fn pick_runtime(runtime: Runtime, bun: &Path, node: &Path) -> anyhow::Result<Run
         }
         BunCheck::CannotRun(message) => {
             let (major, minor, _) = MIN_NODE_VERSION;
-            Err(anyhow::anyhow!("{message}. If this CPU cannot run Bun (it needs x86-64-v2), put Node {major}.{minor} or newer on PATH, which RSCode then uses, or start RSCode with --node"))
+            Err(anyhow::anyhow!("{message}. If this CPU cannot run Bun (it needs x86-64-v2), put Node {major}.{minor} or newer on PATH, which GHS Editor then uses, or start GHS Editor with --node"))
         }
     }
 }
@@ -1022,7 +1022,7 @@ mod tests {
     #[test]
     fn a_bun_that_cannot_run_falls_back_to_node() {
         use std::os::unix::fs::PermissionsExt;
-        let dir = std::env::temp_dir().join(format!("rscode-runtime-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-runtime-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let script = |name: &str, body: &str| {
             let path = dir.join(name);
@@ -1060,18 +1060,18 @@ mod tests {
 
     /// A Mach-O in Contents/MacOS makes LaunchServices register bun as a second GUI app of the bundle and paint
     /// a second, bouncing Dock icon. The runtime must be found in Contents/Resources first; an older bundle that
-    /// still keeps bun beside rscode must keep working.
+    /// still keeps bun beside ghs-editor must keep working.
     #[test]
     fn a_bundled_runtime_is_found_in_resources_before_macos() {
-        let exe = Path::new("/Applications/RSCode.app/Contents/MacOS/rscode");
+        let exe = Path::new("/Applications/GHS-Editor.app/Contents/MacOS/ghs-editor");
         let paths = bundled_runtime_paths(exe, "bun");
         if cfg!(target_os = "macos") {
             assert_eq!(paths, vec![
-                PathBuf::from("/Applications/RSCode.app/Contents/Resources/bun"),
-                PathBuf::from("/Applications/RSCode.app/Contents/MacOS/bun"),
+                PathBuf::from("/Applications/GHS-Editor.app/Contents/Resources/bun"),
+                PathBuf::from("/Applications/GHS-Editor.app/Contents/MacOS/bun"),
             ]);
         } else {
-            assert_eq!(paths, vec![PathBuf::from("/Applications/RSCode.app/Contents/MacOS/bun")]);
+            assert_eq!(paths, vec![PathBuf::from("/Applications/GHS-Editor.app/Contents/MacOS/bun")]);
         }
     }
 
@@ -1084,12 +1084,12 @@ mod tests {
             eprintln!("skipped: {error}");
             return;
         }
-        let dir = std::env::temp_dir().join(format!("rscode-dotenv-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-dotenv-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join(".env"), "RSCODE_DOTENV_PROBE=leaked\n").unwrap();
+        std::fs::write(dir.join(".env"), "GHS_EDITOR_DOTENV_PROBE=leaked\n").unwrap();
         let output = Command::new(&exe)
             .args(Runtime::Bun.runtime_args())
-            .args(["-e", "process.stdout.write(process.env.RSCODE_DOTENV_PROBE ?? 'absent')"])
+            .args(["-e", "process.stdout.write(process.env.GHS_EDITOR_DOTENV_PROBE ?? 'absent')"])
             .current_dir(&dir)
             .output()
             .unwrap();

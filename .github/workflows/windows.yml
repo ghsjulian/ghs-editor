@@ -56,10 +56,10 @@ jobs:
       # The checks below run after a red test run too: one run shows every failure.
       - name: smoke
         if: ${{ !cancelled() }}
-        run: APP=native/target/release/rscode.exe VSCODE_GPUI_EXTENSIONS=$PWD/upstream/extensions port/tools/linux/smoke
+        run: APP=native/target/release/ghs-editor.exe VSCODE_GPUI_EXTENSIONS=$PWD/upstream/extensions port/tools/linux/smoke
       - name: webview smoke
         if: ${{ !cancelled() }}
-        run: APP=native/target/release/rscode.exe VSCODE_GPUI_EXTENSIONS=$PWD/upstream/extensions FIXTURE=webview-tests port/tools/linux/smoke
+        run: APP=native/target/release/ghs-editor.exe VSCODE_GPUI_EXTENSIONS=$PWD/upstream/extensions FIXTURE=webview-tests port/tools/linux/smoke
       - name: package
         if: ${{ !cancelled() }}
         run: bun port/tools/windows/package-windows
@@ -67,7 +67,7 @@ jobs:
           PRERELEASE: ${{ ((github.ref_type == 'tag' && endsWith(github.ref, '-insider')) || (github.ref_type != 'tag' && inputs.prerelease)) && '1' || '' }}
       - name: packaged smoke
         if: ${{ !cancelled() }}
-        run: APP=native/target/RSCode-win32-x64/rscode.exe port/tools/linux/smoke
+        run: APP=native/target/GHS-Editor-win32-x64/ghs-editor.exe port/tools/linux/smoke
       - name: build Windows setups
         if: ${{ !cancelled() }}
         run: |
@@ -83,28 +83,28 @@ jobs:
         shell: pwsh
         run: |
           $flags = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/MERGETASKS=!runcode'
-          $user = "$env:LOCALAPPDATA\Programs\RSCode"
-          $system = "$env:ProgramFiles\RSCode"
-          $appKey = 'Software\Microsoft\Windows\CurrentVersion\App Paths\rscode.exe'
+          $user = "$env:LOCALAPPDATA\Programs\GHS Editor"
+          $system = "$env:ProgramFiles\GHS Editor"
+          $appKey = 'Software\Microsoft\Windows\CurrentVersion\App Paths\ghs-editor.exe'
           $machineEnv = Get-Item 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
           $machinePath = { $machineEnv.GetValue('Path', $null, 'DoNotExpandEnvironmentNames') }
           $type = $machineEnv.GetValueKind('Path')
           $before = & $machinePath
           function Install-Setup($scope, $directory = '') {
-            $setup = Get-Item "native/target/RSCode$($scope)Setup-x64-*.exe"
+            $setup = Get-Item "native/target/GHS Editor$($scope)Setup-x64-*.exe"
             $options = if ($directory) { $flags + ('/DIR="{0}"' -f $directory) } else { $flags }
             (Start-Process $setup.FullName -ArgumentList $options -PassThru -Wait).ExitCode
           }
           function Remove-Setup($directory) {
             if ((Start-Process "$directory\unins000.exe" -ArgumentList $flags[0..2] -PassThru -Wait).ExitCode -or
-                (Test-Path "$directory\rscode.exe")) { throw "Uninstall failed in $directory" }
+                (Test-Path "$directory\ghs-editor.exe")) { throw "Uninstall failed in $directory" }
           }
           # Inno's exit code 7 means PrepareToInstall rejected the destination, before copying files.
           if (Install-Setup User) { throw 'User setup failed' }
           if ((Install-Setup System $user) -ne 7) { throw 'System setup did not reject the user installation folder' }
           if (Install-Setup System) { throw 'System setup failed' }
           $installed = & $machinePath
-          if ((Get-Item "HKLM:\$appKey").GetValue('') -ne "$system\rscode.exe" -or
+          if ((Get-Item "HKLM:\$appKey").GetValue('') -ne "$system\ghs-editor.exe" -or
               ($installed -split ';') -notcontains "$system\bin" -or
               $machineEnv.GetValueKind('Path') -ne $type) { throw 'Missing system registration or PATH type changed' }
           Remove-Setup $user
@@ -112,12 +112,12 @@ jobs:
           if (Install-Setup User) { throw 'User setup failed beside SystemSetup' }
           Remove-Setup $system
           if ((& $machinePath) -cne $before -or $machineEnv.GetValueKind('Path') -ne $type -or (Test-Path "HKLM:\$appKey") -or
-              (Get-Item "HKCU:\$appKey").GetValue('') -ne "$user\rscode.exe") { throw 'System uninstall changed the original PATH or user registration' }
+              (Get-Item "HKCU:\$appKey").GetValue('') -ne "$user\ghs-editor.exe") { throw 'System uninstall changed the original PATH or user registration' }
           $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')
-          $version = rscode --version
-          if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'rscode --version failed' }
+          $version = ghs-editor --version
+          if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'ghs-editor --version failed' }
           Remove-Setup $user
-          if ([Environment]::GetEnvironmentVariable('Path', 'User') -like '*RSCode\bin*') { throw 'the uninstall left the user PATH entry' }
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -like '*GHS Editor\bin*') { throw 'the uninstall left the user PATH entry' }
       # updateService.win32.ts on the runner: the same build one release lower, installed and reading a local feed
       # that names the setup above, checks, downloads, restarts to update and comes back as the setup's release.
       - name: update the user setup in place
@@ -133,22 +133,22 @@ jobs:
           Remove-Item Env:OUT, Env:RELEASE, Env:UPDATE_URL
           $feed = "$env:RUNNER_TEMP\update-feed"
           New-Item -ItemType Directory -Force "$feed\latest\download", "$feed\download\pre-release" | Out-Null
-          Copy-Item (Get-Item native/target/RSCodeUserSetup-$arch-*.exe).FullName "$feed\setup.exe"
+          Copy-Item (Get-Item native/target/GHS-EditorUserSetup-$arch-*.exe).FullName "$feed\setup.exe"
           $entry = Get-Content "native/target/win32-$arch-user-prerelease.json" | ConvertFrom-Json
           $entry.url = 'http://127.0.0.1:47321/setup.exe'
           $entry | ConvertTo-Json | Set-Content "$feed\latest\download\win32-$arch-user.json"
           $entry | ConvertTo-Json | Set-Content "$feed\download\pre-release\win32-$arch-user-prerelease.json"
           $server = Start-Process bun -ArgumentList 'port/tools/release/update-feed', $feed, '47321' -PassThru -NoNewWindow
-          $lower = Get-Item "$env:RUNNER_TEMP\update-base\RSCodeUserSetup-$arch-*.exe"
+          $lower = Get-Item "$env:RUNNER_TEMP\update-base\GHS-EditorUserSetup-$arch-*.exe"
           $setup = Start-Process $lower.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/MERGETASKS=!runcode' -PassThru
           if (-not $setup.WaitForExit(300000)) { throw 'the lower release setup did not finish in 5 minutes' }
-          $app = "$env:LOCALAPPDATA\Programs\RSCode"
+          $app = "$env:LOCALAPPDATA\Programs\GHS Editor"
           $installed = { try { (Get-Content "$app\resources\app\product.json" -Raw | ConvertFrom-Json).release } catch { $null } }
           if ((& $installed) -ne $release - 1) { throw "installed release $(& $installed), not $($release - 1)" }
           Write-Host "installed release $(& $installed), starting the update"
           $tests = "$PWD\port\fixtures\extensions\update-tests"
           $log = "$env:RUNNER_TEMP\update.log"
-          $run = Start-Process "$app\rscode.exe" -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -ArgumentList `
+          $run = Start-Process "$app\ghs-editor.exe" -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -ArgumentList `
             '--user-data-dir', "$env:RUNNER_TEMP\update-data", '--skip-welcome', "--extensionDevelopmentPath=`"$tests`"", "--extensionTestsPath=`"$tests\tests`""
           $exited = $run.WaitForExit(300000)
           Get-Content $log, "$log.err" | Select-String '\[update\]|error' | Select-Object -Last 40
@@ -156,7 +156,7 @@ jobs:
           $relaunched = $null
           for ($i = 0; $exited -and $i -lt 300 -and -not $relaunched; $i++) {
             Start-Sleep 1
-            $relaunched = Get-Process rscode -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$app\*" }
+            $relaunched = Get-Process ghs-editor -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$app\*" }
           }
           Get-ChildItem $env:TEMP -Filter 'Setup Log*.txt' | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content -Tail 15
           Write-Host "relaunched: $($relaunched.Path), installed release $(& $installed)"
@@ -174,7 +174,7 @@ jobs:
           retention-days: 1
           compression-level: 0
           path: |
-            native/target/RSCode-*-win32-x64.zip
+            native/target/GHS-Editor-*-win32-x64.zip
             upstream/build/win32/i18n/messages.en.isl
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -182,9 +182,9 @@ jobs:
         with:
           name: win32-x64
           path: |
-            native/target/RSCode-*-win32-x64.zip
-            native/target/RSCodeUserSetup-x64-*.exe
-            native/target/RSCodeSystemSetup-x64-*.exe
+            native/target/GHS-Editor-*-win32-x64.zip
+            native/target/GHS-EditorUserSetup-x64-*.exe
+            native/target/GHS-EditorSystemSetup-x64-*.exe
             native/target/win32-x64*.json
           if-no-files-found: error
 
@@ -256,7 +256,7 @@ jobs:
       - name: Push the installer to the windows-installer branch
         run: |
           shopt -s globstar nullglob
-          installers=("$RUNNER_TEMP"/windows-installer/**/RSCodeUserSetup-x64-*.exe)
+          installers=("$RUNNER_TEMP"/windows-installer/**/GHS-EditorUserSetup-x64-*.exe)
           if [[ ${#installers[@]} -ne 1 ]]; then
             echo "::error::Expected exactly one x64 installer"
             exit 1
@@ -275,9 +275,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git lfs install --local
-          git lfs track 'RSCodeUserSetup-x64.exe'
-          cp "${installers[0]}" RSCodeUserSetup-x64.exe
-          git add .gitattributes RSCodeUserSetup-x64.exe
+          git lfs track 'GHS-EditorUserSetup-x64.exe'
+          cp "${installers[0]}" GHS-EditorUserSetup-x64.exe
+          git add .gitattributes GHS-EditorUserSetup-x64.exe
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update Windows x64 installer from $GITHUB_SHA"
           git push origin "HEAD:refs/heads/$branch"

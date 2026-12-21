@@ -125,7 +125,7 @@ fn a_host_dropped_by_its_spawning_thread_keeps_its_grace_under_pdeathsig() {
 /// Run quit in its own app process so closing admission to new hosts cannot affect other tests.
 #[test]
 fn quit_reaps_hosts_paused_during_startup() {
-    const PHASE: &str = "RSCODE_TEST_PAUSED_HOST";
+    const PHASE: &str = "GHS_EDITOR_TEST_PAUSED_HOST";
     if let Ok(phase) = std::env::var(PHASE) {
         let dir = test_dir("paused-launch");
         let entry = dir.join("paused.cjs");
@@ -161,7 +161,7 @@ fn quit_reaps_hosts_paused_during_startup() {
             ExtensionHost::start(HostOptions { runtime: Runtime::Node, entry: &entry, extra_env: vec![("PHASE".into(), phase), ("MARKER".into(), marker)], extra_args: vec![], inbox }, &serde_json::json!({}))
         });
         let pid = written(&dir, "pid").trim().parse::<i32>().expect("paused host pid");
-        let closing_window = std::env::var_os("RSCODE_TEST_CLOSE_WINDOW").is_some();
+        let closing_window = std::env::var_os("GHS_EDITOR_TEST_CLOSE_WINDOW").is_some();
         if closing_window {
             window.close();
         } else {
@@ -179,7 +179,7 @@ fn quit_reaps_hosts_paused_during_startup() {
         for closing_window in [false, true] {
             let mut command = Command::new(std::env::current_exe().unwrap());
             if closing_window {
-                command.env("RSCODE_TEST_CLOSE_WINDOW", "1");
+                command.env("GHS_EDITOR_TEST_CLOSE_WINDOW", "1");
             }
             let result = command.args(["exit_tests::quit_reaps_hosts_paused_during_startup", "--exact", "--nocapture"])
                 .env(PHASE, phase).output().unwrap();
@@ -193,7 +193,7 @@ fn quit_reaps_hosts_paused_during_startup() {
 
 #[test]
 fn quit_deactivates_an_initialized_host_while_its_session_waits_for_a_reply() {
-    const ROLE: &str = "RSCODE_TEST_BLOCKED_SESSION";
+    const ROLE: &str = "GHS_EDITOR_TEST_BLOCKED_SESSION";
     if std::env::var_os(ROLE).is_none() {
         let result = Command::new(std::env::current_exe().unwrap())
             .args(["exit_tests::quit_deactivates_an_initialized_host_while_its_session_waits_for_a_reply", "--exact", "--nocapture"])

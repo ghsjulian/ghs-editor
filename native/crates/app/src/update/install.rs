@@ -106,11 +106,11 @@ pub fn verify_signature(candidate: &Path, installed: &Path) -> anyhow::Result<()
     Ok(())
 }
 
-/// The bundle id the port shipped as VSRustium, and the one it ships as since it was renamed RSCode.
-const RENAMED_BUNDLE_ID: (&str, &str) = ("com.rokartur.vsrustium", "com.rokartur.rscode");
+/// The bundle id the port shipped as VSRustium, and the one it ships as since it was renamed GHS Editor.
+const RENAMED_BUNDLE_ID: (&str, &str) = ("com.rokartur.vsrustium", "com.ghsjulian.ghs-editor");
 
 /// The bundle id and designated requirement a candidate must carry: the installed bundle's, except that a
-/// VSRustium install accepts its RSCode successor, still pinned to the same certificate and Team ID.
+/// VSRustium install accepts its GHS Editor successor, still pinned to the same certificate and Team ID.
 fn accepted_identity(identifier: &str, requirement: &str, candidate_identifier: &str) -> (String, String) {
     let (old, new) = RENAMED_BUNDLE_ID;
     if identifier != old || candidate_identifier != new {
@@ -133,7 +133,7 @@ fn designated_requirement(bundle: &Path) -> anyhow::Result<String> {
     output.lines().find_map(|line| line.trim_start_matches("# ").strip_prefix("designated => ")).map(str::to_owned).context("codesign printed no designated requirement")
 }
 
-/// The helper's first argument: `rscode --apply-update <pid> <staged .app> <installed .app> [--relaunch <args>...]`.
+/// The helper's first argument: `ghs-editor --apply-update <pid> <staged .app> <installed .app> [--relaunch <args>...]`.
 pub const APPLY_UPDATE: &str = "--apply-update";
 
 /// Starts the helper (ShipIt) from this executable, in its own process group so it outlives the app, logging to
@@ -214,7 +214,7 @@ fn wait_for_exit(pid: libc::pid_t) -> anyhow::Result<()> {
     bail!("process {pid} did not exit in 5 minutes")
 }
 
-/// The bundle's `CFBundleExecutable`: an update may rename it (vsrustium to rscode).
+/// The bundle's `CFBundleExecutable`: an update may rename it (vsrustium to ghs-editor).
 fn bundle_executable(bundle: &Path) -> anyhow::Result<PathBuf> {
     let name = run(Command::new("/usr/bin/plutil").args(["-extract", "CFBundleExecutable", "raw", "-o", "-"]).arg(bundle.join("Contents/Info.plist")))?;
     Ok(bundle.join("Contents/MacOS").join(name.trim()))

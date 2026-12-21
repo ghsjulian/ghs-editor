@@ -79,7 +79,7 @@ test('rebuildNativeModule reports a prebuilt addon without binding.gyp instead o
 		expect(run.exitCode).toBe(1);
 		expect(run.stderr.toString()).toContain('addon.node: no binding.gyp');
 		expect(readFileSync(file, 'utf8')).toBe('prebuilt');
-		expect(readdirSync(tmp).filter(name => name.startsWith('rscode-native-'))).toEqual([]);
+		expect(readdirSync(tmp).filter(name => name.startsWith('ghs-editor-native-'))).toEqual([]);
 	} finally {
 		rmSync(tmp, { recursive: true, force: true });
 	}

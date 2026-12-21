@@ -12,7 +12,7 @@ The release build passed. The application suite passed 4,316 tests and ignored 3
 
 The GUI fixture in `port/fixtures/extensions/ui-localized-workbench.json` exercised Explorer, Search, Problems and the Command Palette in Polish and Norwegian Bokmål and restarted in English. The Polish 1.148.0 pack supplies “Close Window” in English. Its extension translations require the full unpacked pack. The bundled packs cover the core UI only.
 
-The README records the inventory results. The milestone remains open while the unmatched strings and possible missing lookups are under review. Extension-provided labels and messages specific to RSCode need separate review.
+The README records the inventory results. The milestone remains open while the unmatched strings and possible missing lookups are under review. Extension-provided labels and messages specific to GHS Editor need separate review.
 
 ## Frame times
 

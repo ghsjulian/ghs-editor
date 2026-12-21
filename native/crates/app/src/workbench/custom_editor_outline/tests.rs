@@ -20,7 +20,7 @@ const VIEW_TYPE: &str = "test.pdf";
 
 fn scratch() -> PathBuf {
     static MADE: AtomicUsize = AtomicUsize::new(0);
-    let dir = std::env::temp_dir().join(format!("rscode-custom-outline-{}-{}", std::process::id(), MADE.fetch_add(1, Ordering::Relaxed)));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-custom-outline-{}-{}", std::process::id(), MADE.fetch_add(1, Ordering::Relaxed)));
     std::fs::create_dir_all(dir.join("folder")).unwrap();
     for name in ["a.pdf", "b.pdf", "c.pdf", "d.pdf"] {
         std::fs::write(dir.join("folder").join(name), "%PDF").unwrap();

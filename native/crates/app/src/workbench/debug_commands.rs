@@ -492,7 +492,7 @@ impl Workbench {
         (start < end).then(|| line[start..end].iter().collect())
     }
 
-    /// debugCommands.ts CONFIGURE: the launch.json of the selected folder (`.rscode/` when the folder has one),
+    /// debugCommands.ts CONFIGURE: the launch.json of the selected folder (`.ghs-editor/` when the folder has one),
     /// created with the empty configuration list upstream writes without initial configurations.
     fn open_launch_json(&mut self, add: bool, uri: Option<&Value>, window: &mut Window, cx: &mut Context<Self>) -> Outcome {
         let folder = match uri {

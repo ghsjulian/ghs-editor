@@ -73,7 +73,7 @@ fn restore_clamps_scroll_with_the_editors_scroll_beyond_setting() {
 
 #[test]
 fn restore_view_state_off_does_not_restore_a_new_editor() {
-    let user = std::env::temp_dir().join(format!("rscode-restore-view-state-{}", std::process::id()));
+    let user = std::env::temp_dir().join(format!("ghs-editor-restore-view-state-{}", std::process::id()));
     std::fs::create_dir_all(&user).unwrap();
     std::fs::write(user.join("settings.json"), r#"{ "workbench.editor.restoreViewState": false }"#).unwrap();
     let settings = config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user.clone(), None);
@@ -90,7 +90,7 @@ fn restore_view_state_off_does_not_restore_a_new_editor() {
 /// editorOptions.ts `boolean`: the string `"false"` is off; restore must use the same validator as the viewport.
 #[test]
 fn restore_clamps_scroll_when_scroll_beyond_is_string_false() {
-    let user = std::env::temp_dir().join(format!("rscode-scroll-beyond-string-{}", std::process::id()));
+    let user = std::env::temp_dir().join(format!("ghs-editor-scroll-beyond-string-{}", std::process::id()));
     std::fs::create_dir_all(&user).unwrap();
     std::fs::write(user.join("settings.json"), r#"{ "editor.scrollBeyondLastLine": "false" }"#).unwrap();
     let settings = config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user.clone(), None);

@@ -869,7 +869,7 @@ mod tests {
     fn an_open_uri_in_modal_opens_the_openers_target_in_the_modal_editor(cx: &mut gpui::TestAppContext) {
         let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-open-uri-modal-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ghs-editor-open-uri-modal-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("a.md");

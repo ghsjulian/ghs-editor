@@ -60,12 +60,12 @@ enum Editable {
 }
 
 /// Port decision, not upstream: a folder's configuration is read from each, the later winning per key. `.vsrustium`
-/// is the folder of the port's name before RSCode.
-pub const FOLDER_CONFIG_DIRS: [&str; 3] = [".vscode", ".vsrustium", ".rscode"];
+/// is the folder of the port's name before GHS Editor.
+pub const FOLDER_CONFIG_DIRS: [&str; 3] = [".vscode", ".vsrustium", ".ghs-editor"];
 
-/// Where UI writes a folder's configuration: `.rscode` when that folder exists, else `.vsrustium`, else `.vscode`.
+/// Where UI writes a folder's configuration: `.ghs-editor` when that folder exists, else `.vsrustium`, else `.vscode`.
 pub fn folder_config_dir(folder: &Path) -> PathBuf {
-    [".rscode", ".vsrustium"].map(|dir| folder.join(dir)).into_iter().find(|dir| dir.is_dir()).unwrap_or_else(|| folder.join(".vscode"))
+    [".ghs-editor", ".vsrustium"].map(|dir| folder.join(dir)).into_iter().find(|dir| dir.is_dir()).unwrap_or_else(|| folder.join(".vscode"))
 }
 
 /// `TASKS_DEFAULT`: what configurationEditing.ts writes into a new tasks.json before editing it.
@@ -1074,27 +1074,27 @@ mod tests {
     }
 
     #[test]
-    fn rscode_wins_over_vscode_and_takes_writes_when_present() {
-        let mut fixture = Fixture::new("rscode", true);
+    fn ghs_editor_wins_over_vscode_and_takes_writes_when_present() {
+        let mut fixture = Fixture::new("ghs-editor", true);
         let (test, two) = (Some("configurationEditing.service.testSetting"), Some("configurationEditing.service.testSettingTwo"));
         write_file(&fixture.folder("settings.json"), r#"{ "configurationEditing.service.testSetting": "vscode", "configurationEditing.service.testSettingTwo": "vscode" }"#);
         fixture.settings.reload_changed_files().unwrap();
         fixture.write("configurationEditing.service.testSetting", Some(json!("written")), Target::Workspace).unwrap();
-        assert_eq!(parsed(&fixture.folder("settings.json"))["configurationEditing.service.testSetting"], "written", "without .rscode writes go to .vscode");
+        assert_eq!(parsed(&fixture.folder("settings.json"))["configurationEditing.service.testSetting"], "written", "without .ghs-editor writes go to .vscode");
 
-        let rscode = fixture.root.join("folder/.rscode/settings.json");
-        write_file(&rscode, r#"{ "configurationEditing.service.testSetting": "rscode" }"#);
-        fixture.settings.reload_changed_files().expect("the .rscode file is watched");
-        assert_eq!(fixture.settings.get_value(test, &Overrides::default()), Some(json!("rscode")));
+        let ghs_editor = fixture.root.join("folder/.ghs-editor/settings.json");
+        write_file(&ghs_editor, r#"{ "configurationEditing.service.testSetting": "ghs-editor" }"#);
+        fixture.settings.reload_changed_files().expect("the .ghs-editor file is watched");
+        assert_eq!(fixture.settings.get_value(test, &Overrides::default()), Some(json!("ghs-editor")));
         assert_eq!(fixture.settings.get_value(two, &Overrides::default()), Some(json!("vscode")));
 
         fixture.write("configurationEditing.service.testSettingTwo", Some(json!("written")), Target::Workspace).unwrap();
-        assert_eq!(parsed(&rscode)["configurationEditing.service.testSettingTwo"], "written");
+        assert_eq!(parsed(&ghs_editor)["configurationEditing.service.testSettingTwo"], "written");
         assert_eq!(fixture.settings.get_value(two, &Overrides::default()), Some(json!("written")));
     }
 
     #[test]
-    fn a_vsrustium_folder_is_read_and_written_until_an_rscode_folder_exists() {
+    fn a_vsrustium_folder_is_read_and_written_until_a_ghs_editor_folder_exists() {
         let mut fixture = Fixture::new("vsrustium", true);
         let test = Some("configurationEditing.service.testSetting");
         let legacy = fixture.root.join("folder/.vsrustium/settings.json");
@@ -1104,9 +1104,9 @@ mod tests {
         fixture.write("configurationEditing.service.testSettingTwo", Some(json!("written")), Target::Workspace).unwrap();
         assert_eq!(parsed(&legacy)["configurationEditing.service.testSettingTwo"], "written");
 
-        write_file(&fixture.root.join("folder/.rscode/settings.json"), r#"{ "configurationEditing.service.testSetting": "rscode" }"#);
+        write_file(&fixture.root.join("folder/.ghs-editor/settings.json"), r#"{ "configurationEditing.service.testSetting": "ghs-editor" }"#);
         fixture.settings.reload_changed_files().unwrap();
-        assert_eq!(fixture.settings.get_value(test, &Overrides::default()), Some(json!("rscode")));
+        assert_eq!(fixture.settings.get_value(test, &Overrides::default()), Some(json!("ghs-editor")));
     }
 
     #[test]

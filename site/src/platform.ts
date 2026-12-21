@@ -35,12 +35,12 @@ export async function architectureOf(browser: Browser): Promise<Architecture | u
     return "x64";
 }
 
-export const repo = "https://github.com/rokartur/rscode";
+export const repo = "https://github.com/ghsjulian/ghs-editor";
 export const latest = `${repo}/releases/latest`;
 
 export async function downloadFor(os: Platform, arch: Architecture) {
   try {
-    const response = await fetch("https://api.github.com/repos/rokartur/rscode/releases/latest", {
+    const response = await fetch("https://api.github.com/repos/ghsjulian/ghs-editor/releases/latest", {
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) return latest;
@@ -48,9 +48,9 @@ export async function downloadFor(os: Platform, arch: Architecture) {
     if (!/^v\d+\.\d+\.\d+\.\d+$/.test(tag)) return latest;
     const version = tag.slice(1);
     const name = {
-      windows: `RSCodeUserSetup-${arch}-${version}.exe`,
-      macos: `RSCode-${version}-darwin-${arch}.zip`,
-      linux: `RSCode-${version}-linux-${arch}.AppImage`,
+      windows: `GHS-EditorUserSetup-${arch}-${version}.exe`,
+      macos: `GHS-Editor-${version}-darwin-${arch}.zip`,
+      linux: `GHS-Editor-${version}-linux-${arch}.AppImage`,
     }[os];
     if (assets.some((asset: { name: string }) => asset.name === name)) {
       return `${repo}/releases/download/${tag}/${name}`;

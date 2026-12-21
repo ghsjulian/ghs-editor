@@ -1,9 +1,9 @@
 ---
-name: rscode-team
-description: Coordinate an RSCode team for a batch of GitHub issues, a multi-unit change, independent reviews by multiple models, or resuming team work. Use for a GitHub search, a list of issue numbers, or an explicit team request.
+name: ghs-editor-team
+description: Coordinate a GHS Editor team for a batch of GitHub issues, a multi-unit change, independent reviews by multiple models, or resuming team work. Use for a GitHub search, a list of issue numbers, or an explicit team request.
 ---
 
-# RSCode Team
+# GHS Editor Team
 
 Read [AGENTS.md](../../../AGENTS.md). Lead the work in this thread as the [director](../../profiles/director.md). If you are an assigned worker, follow only your brief and profile and report to the director.
 

@@ -1,6 +1,6 @@
 import { collections, downloadUrl } from "./branding.ts";
 
-export const origin = "https://rscode.app";
+export const origin = "https://github.com/ghsjulian/ghs-editor";
 export const publicPaths = ["/", "/branding/", "/sponsors/"] as const;
 
 export const screenshots = [downloadUrl("screenshot.png"), downloadUrl("screenshot-light.png")];
@@ -51,18 +51,18 @@ export function pageHead(
   const website = {
     "@type": "WebSite",
     "@id": origin + "/#website",
-    name: "RSCode",
+    name: "GHS Editor",
     url: origin + "/",
   };
   const alt = branding
-    ? "RSCode editing Rust source code"
-    : "RSCode logo and the words Visual Studio Code, rebuilt in Rust";
+    ? "GHS Editor editing Rust source code"
+    : "GHS Editor logo and the words Visual Studio Code, rebuilt in Rust";
   return {
     meta: [
       ...basic,
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "RSCode" },
+      { property: "og:site_name", content: "GHS Editor" },
       { property: "og:locale", content: "en_US" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
@@ -95,11 +95,11 @@ export function pageHead(
             breadcrumb: {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "RSCode", item: website.url },
+                { "@type": "ListItem", position: 1, name: "GHS Editor", item: website.url },
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: branding ? "Branding" : "Sponsor RSCode",
+                  name: branding ? "Branding" : "Sponsor GHS Editor",
                   item: url,
                 },
               ],
@@ -108,7 +108,7 @@ export function pageHead(
           ...(path === "/" && {
             mainEntity: {
               "@type": "SoftwareApplication",
-              name: "RSCode",
+              name: "GHS Editor",
               url,
               image,
               description,
@@ -116,7 +116,7 @@ export function pageHead(
               screenshot: screenshots.map((path) => origin + path),
               applicationCategory: "DeveloperApplication",
               operatingSystem: ["macOS", "Linux", "Windows"],
-              downloadUrl: "https://github.com/rokartur/rscode/releases/latest",
+              downloadUrl: "https://github.com/ghsjulian/ghs-editor/releases/latest",
               offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
             },
           }),

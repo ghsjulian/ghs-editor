@@ -1,27 +1,27 @@
 # Benchmark
 
-## RSCode 1.151.0.5
+## GHS Editor 1.151.0.5
 
 Median of five measured runs per editor after one warm-up, on December 20, 2026, using an Apple M1 Max Mac Studio with 32 GiB of RAM and macOS 27.3. The locally packaged, ad-hoc-signed arm64 build from `fe776d60824`, VS Code 1.151.1, Zed 1.33.0, Winc 0.3.978 and Wu 1.8.0 opened the VS Code 1.151.0 checkout in rotation with separate profiles, AI features disabled and a warm file cache. `port/tools/perf/bench` measured each process tree for 90 seconds. One-minute load ranged from 13.3 to 84.1 under concurrent background activity on the host. Peak memory pressure level was 1.
 
 ```tsv
 app	metric	median	samples
-rscode	window_s	1.22	2.41 2.45 1.14 1.22 1.11
-rscode	ready_s	2.46	4.25 4.96 2.29 2.46 2.30
-rscode	cpu_s	2.07	2.57 2.07 2.10 1.99 1.80
-rscode	idle_pct	0.1	0.1 0.1 0.1 0.3 0.3
-rscode	exthost_mib	85	83 85 83 85 86
-rscode	quit_s	0.22	0.11 0.36 0.25 0.22 0.11
-rscode	peak_footprint_mib	240	244 231 240 235 240
-rscode	peak_rss_mib	348	357 348 356 342 340
-rscode	process_peaks_footprint_mib	376	386 366 374 379 376
-rscode	process_peaks_rss_mib	642	643 642 633 649 614
-rscode	footprint_mib	223	229 211 223 211 234
-rscode	rss_mib	322	330 199 322 323 181
-rscode	pressure_level	1	1 1 1 1 1
-rscode	compressor_mib	5167	3473 5167 4140 5307 9407
-rscode	swap_mib	891	939 931 891 883 883
-rscode	load	49.7	39.0 61.9 56.8 46.4 49.7
+ghs-editor	window_s	1.22	2.41 2.45 1.14 1.22 1.11
+ghs-editor	ready_s	2.46	4.25 4.96 2.29 2.46 2.30
+ghs-editor	cpu_s	2.07	2.57 2.07 2.10 1.99 1.80
+ghs-editor	idle_pct	0.1	0.1 0.1 0.1 0.3 0.3
+ghs-editor	exthost_mib	85	83 85 83 85 86
+ghs-editor	quit_s	0.22	0.11 0.36 0.25 0.22 0.11
+ghs-editor	peak_footprint_mib	240	244 231 240 235 240
+ghs-editor	peak_rss_mib	348	357 348 356 342 340
+ghs-editor	process_peaks_footprint_mib	376	386 366 374 379 376
+ghs-editor	process_peaks_rss_mib	642	643 642 633 649 614
+ghs-editor	footprint_mib	223	229 211 223 211 234
+ghs-editor	rss_mib	322	330 199 322 323 181
+ghs-editor	pressure_level	1	1 1 1 1 1
+ghs-editor	compressor_mib	5167	3473 5167 4140 5307 9407
+ghs-editor	swap_mib	891	939 931 891 883 883
+ghs-editor	load	49.7	39.0 61.9 56.8 46.4 49.7
 vscode	window_s	3.29	2.99 3.29 3.80 3.86 2.54
 vscode	ready_s	14.40	14.40 16.07 15.75 13.49 13.71
 vscode	cpu_s	10.77	10.90 11.24 10.77 10.47 10.08
@@ -88,28 +88,28 @@ wu	swap_mib	883	931 891 883 883 883
 wu	load	57.3	43.0 57.3 57.9 13.3 84.1
 ```
 
-## RSCode 1.151.0.4
+## GHS Editor 1.151.0.4
 
 Median of five measured runs per editor after one warm-up, on December 18, 2026, using an Apple M1 Max Mac Studio with 32 GiB of RAM and macOS 27.3. The packaged arm64 build from `6d6457b7c92`, VS Code 1.151.0 and Zed 1.33.0 opened the VS Code 1.151.0 checkout in rotation with separate profiles, AI features disabled and a warm file cache. `port/tools/perf/bench` measured each process tree for 90 seconds. One-minute load ranged from 1.9 to 3.5. Peak memory pressure level was 1.
 
 ```tsv
 app	metric	median	samples
-rscode	window_s	0.65	1.23 0.58 0.65 0.65 0.58
-rscode	ready_s	1.79	2.38 1.16 1.79 1.81 1.73
-rscode	cpu_s	1.41	1.40 1.41 1.41 1.43 1.38
-rscode	idle_pct	0.7	0.7 0.7 0.7 0.7 0.7
-rscode	exthost_mib	81	81 82 80 80 82
-rscode	quit_s	0.12	0.13 0.12 0.12 0.12 0.13
-rscode	peak_footprint_mib	264	262 263 264 265 265
-rscode	peak_rss_mib	367	367 366 366 370 370
-rscode	process_peaks_footprint_mib	407	406 408 399 436 407
-rscode	process_peaks_rss_mib	741	739 744 728 755 741
-rscode	footprint_mib	234	232 234 231 237 238
-rscode	rss_mib	353	351 353 349 354 353
-rscode	pressure_level	1	1 1 1 1 1
-rscode	compressor_mib	2633	2649 2645 2633 2630 2628
-rscode	swap_mib	468	468 468 468 468 468
-rscode	load	2.6	2.6 2.5 2.7 2.9 1.9
+ghs-editor	window_s	0.65	1.23 0.58 0.65 0.65 0.58
+ghs-editor	ready_s	1.79	2.38 1.16 1.79 1.81 1.73
+ghs-editor	cpu_s	1.41	1.40 1.41 1.41 1.43 1.38
+ghs-editor	idle_pct	0.7	0.7 0.7 0.7 0.7 0.7
+ghs-editor	exthost_mib	81	81 82 80 80 82
+ghs-editor	quit_s	0.12	0.13 0.12 0.12 0.12 0.13
+ghs-editor	peak_footprint_mib	264	262 263 264 265 265
+ghs-editor	peak_rss_mib	367	367 366 366 370 370
+ghs-editor	process_peaks_footprint_mib	407	406 408 399 436 407
+ghs-editor	process_peaks_rss_mib	741	739 744 728 755 741
+ghs-editor	footprint_mib	234	232 234 231 237 238
+ghs-editor	rss_mib	353	351 353 349 354 353
+ghs-editor	pressure_level	1	1 1 1 1 1
+ghs-editor	compressor_mib	2633	2649 2645 2633 2630 2628
+ghs-editor	swap_mib	468	468 468 468 468 468
+ghs-editor	load	2.6	2.6 2.5 2.7 2.9 1.9
 vscode	window_s	0.87	0.88 0.85 0.77 0.87 0.91
 vscode	ready_s	11.99	12.01 11.99 11.92 11.99 12.03
 vscode	cpu_s	9.21	9.21 9.07 9.26 9.20 9.26
@@ -144,28 +144,28 @@ zed	swap_mib	468	468 468 468 468 468
 zed	load	2.6	2.3 2.9 2.5 2.6 3.1
 ```
 
-## RSCode 1.151.0.3
+## GHS Editor 1.151.0.3
 
 Median of five runs after one warm-up per editor on an Apple M1 Max running macOS 27.3, December 17, 2026 (CET). Build `82da3a60087` opened the VS Code 1.151.0 checkout with a warm file cache. The editors ran in rotation with separate profiles and AI features disabled. One-minute load ranged from 1.4 to 3.7. Maximum memory pressure level was 1. Run with `port/tools/bench` at the release tag.
 
 ```tsv
 app	metric	median	samples
-rscode	window_s	0.55	0.55 0.55 0.56 0.55 0.55
-rscode	ready_s	1.14	1.12 1.12 1.73 1.14 1.14
-rscode	cpu_s	1.17	1.09 1.19 1.06 1.17 1.20
-rscode	idle_pct	0.3	0.3 0.3 0.3 0.3 0.3
-rscode	exthost_mib	79	79 79 78 78 79
-rscode	quit_s	0.13	0.13 0.13 0.12 0.12 0.13
-rscode	peak_footprint_mib	215	215 213 215 216 216
-rscode	peak_rss_mib	331	331 333 329 331 331
-rscode	process_peaks_footprint_mib	339	344 337 339 341 335
-rscode	process_peaks_rss_mib	606	616 600 606 608 590
-rscode	footprint_mib	187	187 187 186 186 188
-rscode	rss_mib	315	315 315 314 314 315
-rscode	pressure_level	1	1 1 1 1 1
-rscode	compressor_mib	2140	2145 2145 2140 2140 2140
-rscode	swap_mib	1562	1570 1570 1562 1562 1562
-rscode	load	1.8	1.8 2.9 1.8 1.5 2.6
+ghs-editor	window_s	0.55	0.55 0.55 0.56 0.55 0.55
+ghs-editor	ready_s	1.14	1.12 1.12 1.73 1.14 1.14
+ghs-editor	cpu_s	1.17	1.09 1.19 1.06 1.17 1.20
+ghs-editor	idle_pct	0.3	0.3 0.3 0.3 0.3 0.3
+ghs-editor	exthost_mib	79	79 79 78 78 79
+ghs-editor	quit_s	0.13	0.13 0.13 0.12 0.12 0.13
+ghs-editor	peak_footprint_mib	215	215 213 215 216 216
+ghs-editor	peak_rss_mib	331	331 333 329 331 331
+ghs-editor	process_peaks_footprint_mib	339	344 337 339 341 335
+ghs-editor	process_peaks_rss_mib	606	616 600 606 608 590
+ghs-editor	footprint_mib	187	187 187 186 186 188
+ghs-editor	rss_mib	315	315 315 314 314 315
+ghs-editor	pressure_level	1	1 1 1 1 1
+ghs-editor	compressor_mib	2140	2145 2145 2140 2140 2140
+ghs-editor	swap_mib	1562	1570 1570 1562 1562 1562
+ghs-editor	load	1.8	1.8 2.9 1.8 1.5 2.6
 vscode	window_s	0.73	0.73 0.73 0.72 0.75 0.72
 vscode	ready_s	11.98	11.98 11.98 11.94 12.03 11.93
 vscode	cpu_s	8.82	8.74 8.83 8.82 9.04 8.75
@@ -202,11 +202,11 @@ zed	load	1.8	3.7 2.3 1.8 1.7 1.8
 
 ## Earlier measurements
 
-RSCode against VS Code 1.150.0 and Zed 1.32.0, all packaged release builds, opening the VS Code 1.150.0 checkout (22408 files by `fd -H -t f`, a git repository with its `node_modules`), measured from outside with `port/tools/perf/bench`. Median of 5 runs after one warm-up run per app, runs alternating between the apps, on 2026-12-14. Two RSCode builds ran in the same rounds: commit 434858bad42 (PR #511, gpui-fast c606fa6 and the latest crates) and the latest release, 1.150.0.1. VS Code and Zed are the same samples in both tables.
+GHS Editor against VS Code 1.150.0 and Zed 1.32.0, all packaged release builds, opening the VS Code 1.150.0 checkout (22408 files by `fd -H -t f`, a git repository with its `node_modules`), measured from outside with `port/tools/perf/bench`. Median of 5 runs after one warm-up run per app, runs alternating between the apps, on 2026-12-14. Two GHS Editor builds ran in the same rounds: commit 434858bad42 (PR #511, gpui-fast c606fa6 and the latest crates) and the latest release, 1.150.0.1. VS Code and Zed are the same samples in both tables.
 
-RSCode at commit 434858bad42:
+GHS Editor at commit 434858bad42:
 
-| | RSCode 434858bad42 | VS Code 1.150.0 | Zed 1.32.0 |
+| | GHS Editor 434858bad42 | VS Code 1.150.0 | Zed 1.32.0 |
 |---|---|---|---|
 | Window with the folder | 0.57 s | 0.72 s | 0.66 s |
 | Ready (CPU settled) | 2.27 s | 12.23 s | 2.39 s |
@@ -221,9 +221,9 @@ RSCode at commit 434858bad42:
 | Idle CPU, 60 to 90 s after launch | 0.7 % of a core | 0.6 % of a core | 0.7 % of a core |
 | Quit | 0.14 s | 1.20 s | 0.28 s |
 
-RSCode 1.150.0.1, the latest release:
+GHS Editor 1.150.0.1, the latest release:
 
-| | RSCode 1.150.0.1 | VS Code 1.150.0 | Zed 1.32.0 |
+| | GHS Editor 1.150.0.1 | VS Code 1.150.0 | Zed 1.32.0 |
 |---|---|---|---|
 | Window with the folder | 0.56 s | 0.72 s | 0.66 s |
 | Ready (CPU settled) | 2.28 s | 12.23 s | 2.39 s |
@@ -241,11 +241,11 @@ RSCode 1.150.0.1, the latest release:
 Setup:
 
 - Machine: Mac Studio, Apple M1 Max (10 cores), 32 GB, macOS 27.2.1. The Studio ran no other build during the run: the highest 1-minute load average of each run was 2.9 to 8.3. Memory pressure was normal (level 1) in every run, the compressor held 3.0 to 3.4 GiB and swap was 0.
-- RSCode 434858bad42: the GitHub release 1.150.0.1 app (`RSCode-1.150.0.1-darwin-arm64.zip`) with its binary and `out-exthost/bootstrap-exthost.js` replaced by the commit's release build (`cargo gc build --release -p app`) and `port/tools/build/build-exthost` bundle, signed again ad hoc. A `port/tools/macos/package-app` on the Studio has no `node_modules`, so its git extension does not activate (`port/notes.md`, "Zed gate, peak memory").
-- RSCode 1.150.0.1: the GitHub release app as downloaded.
+- GHS Editor 434858bad42: the GitHub release 1.150.0.1 app (`GHS-Editor-1.150.0.1-darwin-arm64.zip`) with its binary and `out-exthost/bootstrap-exthost.js` replaced by the commit's release build (`cargo gc build --release -p app`) and `port/tools/build/build-exthost` bundle, signed again ad hoc. A `port/tools/macos/package-app` on the Studio has no `node_modules`, so its git extension does not activate (`port/notes.md`, "Zed gate, peak memory").
+- GHS Editor 1.150.0.1: the GitHub release app as downloaded.
 - VS Code: the official 1.150.0 darwin-arm64 build in `/Applications/Visual Studio Code.app`, started with `--disable-extension GitHub.copilot-chat`: the port leaves Copilot Chat out by decision (`port/notes.md`), so both run the same built-in extensions.
 - Zed: the official 1.32.0 darwin-aarch64 build in `/Applications/Zed.app`, started by `port/tools/perf/bench-zed`: AI features, updates and telemetry off.
-- All: default settings except `"chat.disableAIFeatures": true` (without it VS Code opens its Copilot sign-in dialog on every start of a fresh profile and keeps a core busy drawing it), `--disable-workspace-trust` for RSCode and VS Code (otherwise both open the folder in Restricted Mode, without git and most extensions), an empty extensions folder, and one user data folder per app for all its runs, so caches are warm after the warm-up.
+- All: default settings except `"chat.disableAIFeatures": true` (without it VS Code opens its Copilot sign-in dialog on every start of a fresh profile and keeps a core busy drawing it), `--disable-workspace-trust` for GHS Editor and VS Code (otherwise both open the folder in Restricted Mode, without git and most extensions), an empty extensions folder, and one user data folder per app for all its runs, so caches are warm after the warm-up.
 
 Method (`port/tools/perf/bench`, header): window is launch to the first on-screen window of the launched process; ready is launch to the start of the first 2 s after the window in which the process tree used under 10% of a core in each 0.5 s; CPU time is the tree's at ready, without processes that exited before; idle CPU is the tree's from 60 s to 90 s after launch; quit is the quit Apple event until every process of the tree is gone.
 
@@ -259,13 +259,13 @@ Memory, plainly:
 
 Read with care:
 
-- Ready is bimodal in both RSCode builds, about 1.1 s or 2.8 s (434858bad42: 1.09 to 2.87, 1.150.0.1: 1.13 to 2.82), so its median moves with how many runs land on the slow side; not traced. CPU time until ready does not move with it (1.32 to 1.37 s, 1.24 to 1.41 s).
-- Zed is ahead of RSCode on every memory row in this run: `bun port/tools/perf/bench-check.ts run.tsv <rscode app> zed` fails the 6 memory metrics for both RSCode builds, while every metric is within `port/budgets.json`. The 2026-12-11 run opened the 1.148.0 checkout on a loaded machine (load 9 to 24), where Zed measured 326 MiB peak footprint; this one is not comparable to it.
+- Ready is bimodal in both GHS Editor builds, about 1.1 s or 2.8 s (434858bad42: 1.09 to 2.87, 1.150.0.1: 1.13 to 2.82), so its median moves with how many runs land on the slow side; not traced. CPU time until ready does not move with it (1.32 to 1.37 s, 1.24 to 1.41 s).
+- Zed is ahead of GHS Editor on every memory row in this run: `bun port/tools/perf/bench-check.ts run.tsv <ghs-editor app> zed` fails the 6 memory metrics for both GHS Editor builds, while every metric is within `port/budgets.json`. The 2026-12-11 run opened the 1.148.0 checkout on a loaded machine (load 9 to 24), where Zed measured 326 MiB peak footprint; this one is not comparable to it.
 - 434858bad42 against 1.150.0.1: within the samples' spread on every row; peak footprint 223 against 232 MiB, idle CPU 0.7 against 0.4 %.
 
 Samples (s, %, MiB), in run order:
 
-| metric | RSCode 434858bad42 | RSCode 1.150.0.1 | VS Code 1.150.0 | Zed 1.32.0 |
+| metric | GHS Editor 434858bad42 | GHS Editor 1.150.0.1 | VS Code 1.150.0 | Zed 1.32.0 |
 |---|---|---|---|---|
 | window | 0.57 0.51 0.56 0.64 0.57 | 0.56 0.43 0.54 0.61 0.62 | 0.74 0.51 0.72 2.26 0.69 | 0.63 0.69 0.89 0.63 0.66 |
 | ready | 2.27 1.09 2.87 1.79 2.29 | 1.13 2.78 2.82 2.28 1.23 | 12.35 11.56 12.23 13.48 11.89 | 2.39 2.41 2.12 2.39 2.41 |
@@ -288,8 +288,8 @@ To rerun, on the Studio, with the release app unpacked in `/tmp/bench-rel` and a
 
 ```
 FOLDER=$HOME/Developer/vscode-ref-1.150.0 SETTINGS='{"chat.disableAIFeatures": true}' \
-APPS="rscode-branch=/tmp/bench-branch/RSCode.app/Contents/MacOS/rscode;rscode-1.150.0.1=/tmp/bench-rel/RSCode.app/Contents/MacOS/rscode;vscode=\"/Applications/Visual Studio Code.app/Contents/MacOS/Code\" --disable-extension GitHub.copilot-chat;zed=port/tools/perf/bench-zed \"\$BENCH_DATA\" \"\$FOLDER\"" \
+APPS="ghs-editor-branch=/tmp/bench-branch/GHS-Editor.app/Contents/MacOS/ghs-editor;ghs-editor-1.150.0.1=/tmp/bench-rel/GHS-Editor.app/Contents/MacOS/ghs-editor;vscode=\"/Applications/Visual Studio Code.app/Contents/MacOS/Code\" --disable-extension GitHub.copilot-chat;zed=port/tools/perf/bench-zed \"\$BENCH_DATA\" \"\$FOLDER\"" \
 port/tools/perf/bench > run.tsv
 ```
 
-The 2026-12-11 run (rscode/main 21ee1804455 against VS Code 1.150.0 and Zed 1.32.0 on the 1.148.0 checkout), the run against VS Code 1.148.0 with 7f83fce8753 (peak footprint 488 MiB), the earlier memory-only numbers (milestones 1 and 2: an idle empty window, a dev build of the reference) and the snapshot-only numbers before peaks were measured are in this file's git history.
+The 2026-12-11 run (ghs-editor/main 21ee1804455 against VS Code 1.150.0 and Zed 1.32.0 on the 1.148.0 checkout), the run against VS Code 1.148.0 with 7f83fce8753 (peak footprint 488 MiB), the earlier memory-only numbers (milestones 1 and 2: an idle empty window, a dev build of the reference) and the snapshot-only numbers before peaks were measured are in this file's git history.

@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="port/assets/readme-banner.png" alt="RSCode — Visual Studio Code, rebuilt in Rust" width="100%">
+  <img src="port/assets/readme-banner.png" alt="GHS Editor — Visual Studio Code, rebuilt in Rust" width="100%">
 </h1>
 
 <p align="center">
@@ -14,8 +14,10 @@
   <a href="#cost"><b>Cost</b></a>
   &nbsp;·&nbsp;
   <a href="#build">Build</a>
-  &nbsp;·&nbsp;
-  <a href="#sponsor-rscode"><b>Sponsor RSCode</b></a>
+</p>
+
+<p align="center">
+  Based on <a href="https://github.com/rokartur/rscode">RSCode</a> by Artur Rok.
 </p>
 
 <p align="center">
@@ -24,19 +26,9 @@
 
 ## Benchmark
 
-[Compare RSCode with VS Code and Zed in the latest release notes](https://github.com/rokartur/rscode/releases/latest).
+[Compare GHS Editor with VS Code and Zed in the latest release notes](https://github.com/ghsjulian/ghs-editor/releases/latest).
 
-![RSCode editing its own Rust source in the Dark Modern theme](port/assets/readme-editor.png)
-
-## Sponsor RSCode
-
-Does your team use RSCode or build extensions for VS Code? [Sponsor RSCode on GitHub](https://github.com/sponsors/rokartur) to help test extensions, catch performance regressions and ship releases for macOS, Linux and Windows.
-
-GitHub recorded over 27,000 downloads of [RSCode 1.151.0.4 packages](https://github.com/rokartur/rscode/releases/tag/v1.151.0.4), including updates. You can follow the work in the [compatibility ledger](port/ledger.md) and [release notes](https://github.com/rokartur/rscode/releases/latest).
-
-[Compare monthly sponsorships](https://rscode.app/sponsors/) · [Individual ($10)](https://github.com/sponsors/rokartur/sponsorships?tier_id=186546) supports testing and packaging. [Team ($100)](https://github.com/sponsors/rokartur/sponsorships?tier_id=700038) includes a linked team name here. [Company ($500)](https://github.com/sponsors/rokartur/sponsorships?tier_id=700039) includes a linked logo here.
-
-[Contact me on LinkedIn](https://linkedin.com/in/rokartur/en) to discuss a sponsorship or share your company URL and logo.
+![GHS Editor editing its own Rust source in the Dark Modern theme](port/assets/readme-editor.png)
 
 ## Coverage
 
@@ -104,7 +96,7 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-![RSCode checks the language pack at 7233 of 7739 detected UI sites.](port/assets/translation.svg)
+![GHS Editor checks the language pack at 7233 of 7739 detected UI sites.](port/assets/translation.svg)
 
 A command in the palette and the same command in a menu count separately. Of 5623 distinct English messages, 5439 have at least one lookup. A pack entry can keep the English wording.
 
@@ -140,10 +132,10 @@ The estimate uses [OpenRouter token prices](https://openrouter.ai/api/v1/models)
 
 ## Download
 
-**[Download the latest release](https://github.com/rokartur/rscode/releases/latest)** · [All releases and Insiders](https://github.com/rokartur/rscode/releases)
+**[Download the latest release](https://github.com/ghsjulian/ghs-editor/releases/latest)** · [All releases and Insiders](https://github.com/ghsjulian/ghs-editor/releases)
 
 > [!WARNING]
-> Only download RSCode from [GitHub Releases](https://github.com/rokartur/rscode/releases) or [rscode.app](https://rscode.app). Avoid `rscode.dev` and `rscode.org`. Neither domain is affiliated with this project.
+> Only download GHS Editor from [GitHub Releases](https://github.com/ghsjulian/ghs-editor/releases).
 
 ### Install from the terminal
 
@@ -152,7 +144,7 @@ The [interactive installer](site/install.py) detects your operating system and C
 **macOS and Linux**
 
 ```sh
-curl -fsSL https://rscode.app/install | python3 -I -
+curl -fsSL https://github.com/ghsjulian/ghs-editor | python3 -I -
 ```
 
 On Linux, the installer supports APT on Debian 13+ and Ubuntu 24.04+, DNF on Fedora, and AppImage without Nix.
@@ -160,37 +152,37 @@ On Linux, the installer supports APT on Debian 13+ and Ubuntu 24.04+, DNF on Fed
 **Windows PowerShell**
 
 ```powershell
-curl.exe -fsSL https://rscode.app/install | py -3 -I -
+curl.exe -fsSL https://github.com/ghsjulian/ghs-editor | py -3 -I -
 ```
 
 The installer shows download progress and checks direct downloads against the SHA-256 digest on GitHub Releases. Set `NO_COLOR=1` to disable terminal colors.
 
 | System | Installation |
 | --- | --- |
-| macOS | Uses Homebrew when available. Otherwise, verifies the app signature and moves RSCode into Applications. |
+| macOS | Uses Homebrew when available. Otherwise, verifies the app signature and moves GHS Editor into Applications. |
 | Windows | Checks WinGet for the exact package, then tries Scoop. If neither is available, saves User Setup in Downloads for you to run. |
 | Linux | Uses APT on Debian 13+ and Ubuntu 24.04+, DNF on Fedora and Nix on NixOS. On other distributions, choose AppImage, DEB, RPM, Flatpak, Snap or Nix. |
 
 <details>
 <summary>Install directly with a package manager</summary>
 
-**macOS · [Homebrew](https://formulae.brew.sh/cask/rscode)**
+**macOS · [Homebrew](https://formulae.brew.sh/cask/ghs-editor)**
 
 ```sh
-brew install --cask rscode
+brew install --cask ghs-editor
 ```
 
 **Windows · [Scoop](https://scoop.sh/)**
 
 ```powershell
 scoop bucket add extras
-scoop install extras/rscode
+scoop install extras/ghs-editor
 ```
 
 **Linux · Run with [Nix](flake.nix)**
 
 ```sh
-nix run github:rokartur/rscode
+nix run github:ghsjulian/ghs-editor
 ```
 
 </details>
@@ -198,18 +190,18 @@ nix run github:rokartur/rscode
 <details>
 <summary><b>Linux</b> · Manual installation and other packages</summary>
 
-Download the package for your architecture. In the download directory, run the matching command with your filename in place of the x64 example. Both installers resolve dependencies and add `rscode` to your PATH.
+Download the package for your architecture. In the download directory, run the matching command with your filename in place of the x64 example. Both installers resolve dependencies and add `ghs-editor` to your PATH.
 
 **Debian 13 / Ubuntu 24.04 or newer**
 
 ```sh
-sudo apt install ./RSCode-1.151.0.1-linux-x64.deb
+sudo apt install ./GHS-Editor-1.151.0.1-linux-x64.deb
 ```
 
 **Fedora**
 
 ```sh
-sudo dnf install ./RSCode-1.151.0.1-linux-x64.rpm
+sudo dnf install ./GHS-Editor-1.151.0.1-linux-x64.rpm
 ```
 
 For AppImage and `.tar.gz`, install WebKitGTK 4.1, GTK 3 and OpenSSL 3 first.
@@ -231,15 +223,15 @@ Linux webviews require X11. The preview has no built-in updater. See [Flatpak an
 <details>
 <summary><b>Windows and macOS</b> · Updates and signature checks</summary>
 
-The macOS app and Windows User Setup update automatically. User Setup also adds `rscode` to your PATH. The portable Windows ZIP links to the latest download.
+The macOS app and Windows User Setup update automatically. User Setup also adds `ghs-editor` to your PATH. The portable Windows ZIP links to the latest download.
 
-The Windows release workflow signs the installer and `rscode.exe` in both packages. Earlier builds are unsigned. SmartScreen may warn about a new release. [Verify a Windows download](SECURITY.md#verify-a-windows-download).
+The Windows release workflow signs the installer and `ghs-editor.exe` in both packages. Earlier builds are unsigned. SmartScreen may warn about a new release. [Verify a Windows download](SECURITY.md#verify-a-windows-download).
 
 </details>
 
 ## Build
 
-RSCode implements the VS Code 1.151.0 workbench, editor and services in Rust with [GPUI](https://www.gpui.rs). Extensions run unchanged in VS Code’s extension host on Bun. The default gallery is Open VSX, and you can add other galleries as stores.
+GHS Editor implements the VS Code 1.151.0 workbench, editor and services in Rust with [GPUI](https://www.gpui.rs). Extensions run unchanged in VS Code’s extension host on Bun. The default gallery is Open VSX, and you can add other galleries as stores.
 
 This repository contains the port. The build reads the original VS Code source from a separate checkout.
 
@@ -251,7 +243,7 @@ git clone --branch 1.151.0 --depth 1 https://github.com/microsoft/vscode upstrea
 cargo install cargo-gc --version 0.2.0 --locked
 bun port/tools/build/build-exthost
 (cd native && cargo gc build --release -p app)
-native/target/release/rscode
+native/target/release/ghs-editor
 ```
 
 [CI](.github/workflows/ci.yml) runs the ledger, README coverage and license checks, and `cargo test --workspace` on macOS arm64 and Linux x64 and arm64, on every push to main and pull request. Windows runs by hand in [windows.yml](.github/workflows/windows.yml) while it is paused.
@@ -264,9 +256,9 @@ native/target/release/rscode
 
 <sub>Not affiliated with Microsoft. Visual Studio Code is a trademark of Microsoft.</sub>
 
-<a href="https://www.star-history.com/?repos=rokartur%2Frscode&amp;type=date&amp;legend=top-left">
+<a href="https://www.star-history.com/?repos=ghsjulian%2Fghs-editor&amp;type=date&amp;legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rokartur/rscode&amp;type=date&amp;legend=top-left&amp;theme=dark">
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rokartur/rscode&amp;type=date&amp;legend=top-left">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ghsjulian/ghs-editor&amp;type=date&amp;legend=top-left&amp;theme=dark">
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ghsjulian/ghs-editor&amp;type=date&amp;legend=top-left">
   </picture>
 </a>

@@ -10,10 +10,10 @@ use crate::languages::Languages;
 use crate::theme::load_theme;
 use crate::workbench::Workbench;
 
-/// An empty window whose user settings are `settings`, over a fresh `rscode-open-<name>` folder holding
+/// An empty window whose user settings are `settings`, over a fresh `ghs-editor-open-<name>` folder holding
 /// `project/a.txt`.
 fn workbench_with<'a>(name: &str, settings: &str, cx: &'a mut TestAppContext) -> (PathBuf, gpui::Entity<Workbench>, &'a mut VisualTestContext) {
-    let dir = std::env::temp_dir().join(format!("rscode-open-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ghs-editor-open-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("User")).unwrap();
     std::fs::create_dir_all(dir.join("project")).unwrap();

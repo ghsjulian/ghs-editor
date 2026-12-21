@@ -40,7 +40,7 @@ test('no path at all runs everything', () => {
 });
 
 test('moving a manifest to docs still runs the checks for the deleted manifest', () => {
-	const cwd = mkdtempSync(join(tmpdir(), 'rscode-ci-changes-'));
+	const cwd = mkdtempSync(join(tmpdir(), 'ghs-editor-ci-changes-'));
 	const git = (...args: string[]) => {
 		const run = Bun.spawnSync(['git', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null',
 			'-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', ...args], { cwd });

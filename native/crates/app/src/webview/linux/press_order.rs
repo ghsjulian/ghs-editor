@@ -6,19 +6,19 @@ use std::time::Duration;
 
 /// The script message handler a view's page reports its presses to (`PRESS_SCRIPT`), and the isolated world both live
 /// in: the page's own scripts cannot reach or replace them.
-pub(super) const PRESS_HANDLER: &str = "rscodePress";
-pub(super) const PRESS_WORLD: &str = "rscode-press";
+pub(super) const PRESS_HANDLER: &str = "ghsEditorPress";
+pub(super) const PRESS_WORLD: &str = "ghs-editor-press";
 
 /// Reports each `mousedown` of a view's page, injected into every frame (the content frame's own frames too: Simple
 /// Browser shows its page in a frame of another origin) in an isolated world of each. A content frame's document is
 /// written after its frame loads (index.html `onFrameLoaded`), and `document.open` drops every listener of its window
 /// (Document.cpp `removeAllEventListeners`) while no script is injected again, so a frame's listener also goes on each
 /// of its frames' windows once that frame's load event reaches its element. One listener function per window
-/// (`rscodePressReport`, seen only in this world, kept across `document.open` as the window is) makes the frame's own
+/// (`ghsEditorPressReport`, seen only in this world, kept across `document.open` as the window is) makes the frame's own
 /// listener and its parent's one listener, so a press reports once.
 pub(super) const PRESS_SCRIPT: &str = r#"(() => {
-  const handler = window.webkit.messageHandlers.rscodePress;
-  const watch = target => target.addEventListener('mousedown', target.rscodePressReport ??= () => handler.postMessage(0), true);
+  const handler = window.webkit.messageHandlers.ghsEditorPress;
+  const watch = target => target.addEventListener('mousedown', target.ghsEditorPressReport ??= () => handler.postMessage(0), true);
   watch(window);
   document.addEventListener('load', event => {
     const frame = event.target;
