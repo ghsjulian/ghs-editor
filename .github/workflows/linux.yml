@@ -91,7 +91,7 @@ jobs:
       - run: cargo build --release -p app --locked ${{ matrix.format == 'appimage' && '--features storage/bundled-sqlite' || '' }}
         working-directory: native
         env:
-          CARGO_PROFILE_RELEASE_DEBUG: 'false'
+          CARGO_PROFILE_RELEASE_DEBUG: "false"
       - run: port/tools/linux/package-linux
         env:
           LINUX_FORMAT: ${{ matrix.format }}
@@ -101,19 +101,19 @@ jobs:
         run: port/tools/linux/test-appimage native/target/*.AppImage
       - run: bun test port/tools/linux/pacman.test.ts port/tools/linux/store-packages.test.ts
         if: matrix.format == 'linux'
-      - run: port/tools/linux/store-packages native/target/GHS-Editor-linux-${{ matrix.arch }}
+      - run: port/tools/linux/store-packages native/target/ghs-editor-linux-${{ matrix.arch }}
         if: matrix.format == 'linux'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.format }}-${{ matrix.arch }}
           path: |
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.tar.gz
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.AppImage
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.AppImage.zsync
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.deb
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.rpm
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.pacman
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.snap
-            native/target/GHS-Editor-*-linux-${{ matrix.arch }}.flatpak
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.tar.gz
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.AppImage
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.AppImage.zsync
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.deb
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.rpm
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.pacman
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.snap
+            native/target/ghs-editor-*-linux-${{ matrix.arch }}.flatpak
             native/target/linux-${{ matrix.arch }}*.json
           if-no-files-found: error
